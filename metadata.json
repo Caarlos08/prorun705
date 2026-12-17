@@ -1,0 +1,6 @@
+{
+  "name": "ProRun 705",
+  "description": "Control Web Bluetooth directo, programas de entrenamiento y telemetría en tiempo real para cinta ProForm 705 CST.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

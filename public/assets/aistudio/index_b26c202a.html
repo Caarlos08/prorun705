@@ -1,0 +1,3381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0E141B" />
+  <title>ProRun 705 — Control Libre &amp; Entrenamientos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       TOKENS GOOGLE PIXEL MATERIAL DESIGN 3 (MATERIAL YOU)
+       ========================================================================= */
+    :root {
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius-card: 26px;
+      --radius-inner: 18px;
+      --radius-pill: 9999px;
+      --bottom-nav-h: 76px;
+      --rail-w: 92px;
+    }
+
+    /* PALETA 1: PIXEL AZUL */
+    body[data-palette="blue"][data-theme="dark"] {
+      --bg: #0E141B;
+      --surface-low: #141C25;
+      --surface: #1A2430;
+      --surface-high: #222E3D;
+      --surface-highest: #2C3B4E;
+      --on-surface: #E7EDF6;
+      --on-surface-var: #A4B3C6;
+      --outline: #4B5B70;
+      --outline-var: #2A3646;
+      --primary: #8FCAFF;
+      --on-primary: #003258;
+      --primary-cont: #00497D;
+      --on-primary-cont: #D1E4FF;
+      --secondary-cont: #384858;
+      --on-secondary-cont: #D4E4F6;
+      --tertiary: #84D996;
+      --tertiary-cont: #005323;
+      --on-tertiary-cont: #A0F6B0;
+      --error-cont: #93000A;
+      --on-error-cont: #FFDAD6;
+    }
+    body[data-palette="blue"][data-theme="light"] {
+      --bg: #F5F9FE;
+      --surface-low: #ECF2F9;
+      --surface: #E3ECF5;
+      --surface-high: #DAE4EF;
+      --surface-highest: #CFDBE8;
+      --on-surface: #131B24;
+      --on-surface-var: #424E5C;
+      --outline: #727E8E;
+      --outline-var: #C2CDD9;
+      --primary: #0061A4;
+      --on-primary: #FFFFFF;
+      --primary-cont: #D1E4FF;
+      --on-primary-cont: #001D36;
+      --secondary-cont: #D7E3F7;
+      --on-secondary-cont: #101C2B;
+      --tertiary: #146C2E;
+      --tertiary-cont: #A0F6B0;
+      --on-tertiary-cont: #002109;
+      --error-cont: #FFDAD6;
+      --on-error-cont: #410002;
+    }
+
+    /* PALETA 2: PIXEL SALVIA */
+    body[data-palette="sage"][data-theme="dark"] {
+      --bg: #0F1512;
+      --surface-low: #161E1A;
+      --surface: #1C2621;
+      --surface-high: #24302A;
+      --surface-highest: #2E3D36;
+      --on-surface: #E4EDE7;
+      --on-surface-var: #A7B8AE;
+      --outline: #485950;
+      --outline-var: #2B3932;
+      --primary: #7CD8A5;
+      --on-primary: #00381F;
+      --primary-cont: #005230;
+      --on-primary-cont: #98F5C0;
+      --secondary-cont: #364B3E;
+      --on-secondary-cont: #D0E8D5;
+      --tertiary: #95CDF8;
+      --tertiary-cont: #004B72;
+      --on-tertiary-cont: #C9E6FF;
+      --error-cont: #93000A;
+      --on-error-cont: #FFDAD6;
+    }
+    body[data-palette="sage"][data-theme="light"] {
+      --bg: #F5FAF6;
+      --surface-low: #EDF4EE;
+      --surface: #E4EDE6;
+      --surface-high: #DBE6DD;
+      --surface-highest: #D1DDD4;
+      --on-surface: #141D18;
+      --on-surface-var: #414E46;
+      --outline: #707F76;
+      --outline-var: #C0CEC5;
+      --primary: #006C41;
+      --on-primary: #FFFFFF;
+      --primary-cont: #98F5C0;
+      --on-primary-cont: #002110;
+      --secondary-cont: #D0E8D5;
+      --on-secondary-cont: #0B1F14;
+      --tertiary: #226488;
+      --tertiary-cont: #C9E6FF;
+      --on-tertiary-cont: #001E31;
+      --error-cont: #FFDAD6;
+      --on-error-cont: #410002;
+    }
+
+    /* PALETA 3: PIXEL CORAL */
+    body[data-palette="coral"][data-theme="dark"] {
+      --bg: #181211;
+      --surface-low: #201A19;
+      --surface: #27201F;
+      --surface-high: #322928;
+      --surface-highest: #3E3332;
+      --on-surface: #F2E6E4;
+      --on-surface-var: #C6B4B1;
+      --outline: #5C4B48;
+      --outline-var: #3E312F;
+      --primary: #FFB4A4;
+      --on-primary: #5E1609;
+      --primary-cont: #7C2C1D;
+      --on-primary-cont: #FFDAD3;
+      --secondary-cont: #5D3F3A;
+      --on-secondary-cont: #FFDAD3;
+      --tertiary: #E5C27A;
+      --tertiary-cont: #5A4304;
+      --on-tertiary-cont: #FFDF9E;
+      --error-cont: #93000A;
+      --on-error-cont: #FFDAD6;
+    }
+    body[data-palette="coral"][data-theme="light"] {
+      --bg: #FFF8F6;
+      --surface-low: #FBF1EE;
+      --surface: #F5E9E6;
+      --surface-high: #EFE1DD;
+      --surface-highest: #E8D9D5;
+      --on-surface: #221918;
+      --on-surface-var: #534340;
+      --outline: #857370;
+      --outline-var: #D8C2BD;
+      --primary: #9C4231;
+      --on-primary: #FFFFFF;
+      --primary-cont: #FFDAD3;
+      --on-primary-cont: #3E0500;
+      --secondary-cont: #FFDAD3;
+      --on-secondary-cont: #2C1511;
+      --tertiary: #735B1A;
+      --tertiary-cont: #FFDF9E;
+      --on-tertiary-cont: #251A00;
+      --error-cont: #FFDAD6;
+      --on-error-cont: #410002;
+    }
+
+    /* =========================================================================
+       CONTENCIÓN ESTRICTA DE VIEWPORT Y BOX-SIZING MOBILE-FIRST
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      max-width: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--on-surface);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.45;
+    }
+
+    .app-shell,
+    .content-col,
+    .main-container,
+    .main-content,
+    .tab-view,
+    .view-section,
+    .subview,
+    .card,
+    .card-high,
+    .col-stack,
+    .train-grid,
+    .two-col-desktop,
+    .grid-2,
+    .btn-row,
+    .form-group,
+    .hero-session,
+    .editor-item,
+    .prog-card {
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    input,
+    select,
+    textarea,
+    button {
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      font-family: inherit;
+    }
+
+    select,
+    .select-m3 {
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ico {
+      width: 22px;
+      height: 22px;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .nav-rail {
+      display: none;
+    }
+
+    @media (min-width: 860px) {
+      .nav-rail {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: var(--rail-w);
+        z-index: 30;
+        background-color: var(--surface-low);
+        border-right: 1px solid var(--outline-var);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 8px;
+        gap: 18px;
+      }
+      .bottom-nav {
+        display: none !important;
+      }
+      .content-col {
+        margin-left: var(--rail-w);
+        width: calc(100% - var(--rail-w));
+      }
+    }
+
+    @media (max-width: 859px) {
+      .content-col {
+        width: 100%;
+      }
+    }
+
+    .rail-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      font-family: var(--font-mono);
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--on-surface-var);
+      font-family: var(--font-sans);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 4px 2px;
+      width: 100%;
+      min-height: 62px;
+    }
+
+    .nav-pill {
+      width: 60px;
+      height: 34px;
+      border-radius: var(--radius-pill);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-btn.active .nav-pill {
+      background-color: var(--secondary-cont);
+      color: var(--on-secondary-cont);
+    }
+
+    .nav-txt {
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .nav-btn.active .nav-txt {
+      color: var(--on-surface);
+      font-weight: 800;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      max-width: 100%;
+      height: var(--bottom-nav-h);
+      z-index: 30;
+      background-color: var(--surface);
+      border-top: 1px solid var(--outline-var);
+      display: flex;
+      justify-content: center;
+      padding: 6px 8px 8px 8px;
+    }
+
+    .bottom-nav-grid {
+      width: 100%;
+      max-width: 540px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    /* TOP BAR COMPACTA PARA 320px-412px */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      width: 100%;
+      max-width: 100%;
+      background-color: var(--bg);
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--outline-var);
+    }
+
+    .top-bar-inner {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .brand-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .brand-chip {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .status-pill-btn {
+      height: 42px;
+      padding: 0 11px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background-color: var(--surface-high);
+      color: var(--on-surface);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .status-pill-btn:active { transform: scale(0.97); }
+
+    @media (min-width: 400px) {
+      .top-bar { padding: 12px 16px; }
+      .brand-title { font-size: 20px; gap: 8px; }
+      .brand-chip { font-size: 12px; padding: 4px 10px; }
+      .status-pill-btn { height: 44px; padding: 0 14px; font-size: 14px; gap: 8px; }
+      .top-controls { gap: 8px; }
+    }
+
+    .dot-ind {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: #FBBF24;
+      flex-shrink: 0;
+    }
+    .dot-ind.ok { background-color: #34D399; }
+    .dot-ind.err { background-color: #F87171; }
+
+    .circle-icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background-color: var(--surface-high);
+      color: var(--on-surface-var);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+    }
+    @media (min-width: 400px) {
+      .circle-icon-btn { width: 44px; height: 44px; }
+    }
+    .circle-icon-btn:active { transform: scale(0.95); }
+    .circle-icon-btn.active {
+      background-color: var(--primary-cont);
+      color: var(--on-primary-cont);
+    }
+
+    /* MAIN SHELL */
+    .main-container,
+    .main-content {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 14px 12px calc(var(--bottom-nav-h) + 28px) 12px;
+    }
+
+    @media (min-width: 400px) {
+      .main-container,
+      .main-content {
+        padding: 16px 16px calc(var(--bottom-nav-h) + 28px) 16px;
+      }
+    }
+
+    @media (min-width: 860px) {
+      .main-container,
+      .main-content {
+        padding: 24px 28px 40px 28px;
+      }
+    }
+
+    .tab-view,
+    .view-section {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+    }
+    .tab-view.active,
+    .view-section.active {
+      display: flex;
+    }
+
+    /* CARDS & BUTTONS */
+    .card {
+      background-color: var(--surface);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      width: 100%;
+    }
+
+    .card-high {
+      background-color: var(--surface-high);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      width: 100%;
+    }
+
+    @media (min-width: 420px) {
+      .card, .card-high { padding: 20px; }
+    }
+
+    .card-header-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 52px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+      text-align: center;
+    }
+    @media (min-width: 420px) {
+      .btn { font-size: 16px; padding: 0 20px; gap: 10px; }
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-lg {
+      min-height: 60px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    @media (min-width: 420px) {
+      .btn-lg { min-height: 64px; font-size: 17px; }
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-tonal {
+      background-color: var(--secondary-cont);
+      color: var(--on-secondary-cont);
+    }
+
+    .btn-tertiary {
+      background-color: var(--tertiary-cont);
+      color: var(--on-tertiary-cont);
+    }
+
+    .btn-error {
+      background-color: var(--error-cont);
+      color: var(--on-error-cont);
+    }
+
+    /* FILAS DE BOTONES ADAPTABLES (< 440px APILADOS, >= 440px EN PARALELO) */
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      width: 100%;
+    }
+    @media (min-width: 440px) {
+      .btn-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* =========================================================================
+       PESTAÑA 1: ENTRENAR
+       ========================================================================= */
+    .train-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      width: 100%;
+    }
+    @media (min-width: 1024px) {
+      .train-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        align-items: start;
+      }
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .metrics-6 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+    @media (min-width: 640px) {
+      .metrics-6 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+    }
+
+    .metric-box {
+      background-color: var(--surface);
+      border-radius: var(--radius-card);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .m-lbl {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--on-surface-var);
+    }
+
+    .m-val {
+      font-size: clamp(28px, 6vw, 42px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    .m-unit {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--on-surface-var);
+    }
+
+    .m-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .hero-session {
+      background-color: var(--primary-cont);
+      color: var(--on-primary-cont);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .timer-pill-box {
+      background-color: var(--surface);
+      color: var(--on-surface);
+      padding: 10px 14px;
+      border-radius: var(--radius-inner);
+      text-align: center;
+      min-width: 104px;
+      flex-shrink: 0;
+    }
+
+    .prog-track {
+      display: flex;
+      gap: 4px;
+      height: 12px;
+      width: 100%;
+      background-color: rgba(0, 0, 0, 0.22);
+      padding: 2px;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .prog-seg {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background-color: rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+    }
+
+    .prog-seg-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+    }
+
+    .next-strip {
+      background-color: var(--surface);
+      color: var(--on-surface);
+      border-radius: var(--radius-inner);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      width: 100%;
+    }
+
+    .transport-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+    @media (min-width: 400px) {
+      .transport-row {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    .ctrl-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .step-btn {
+      width: auto;
+      min-width: 68px;
+      height: 50px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background-color: var(--surface-highest);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .step-btn:active { transform: scale(0.95); }
+
+    .presets-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+
+    .preset-pill {
+      width: 100%;
+      height: 54px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background-color: var(--surface-high);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .preset-pill:active { transform: scale(0.96); }
+    .preset-pill.selected {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* =========================================================================
+       PESTAÑA 2: PROGRAMAS
+       ========================================================================= */
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--surface-high);
+      border-radius: var(--radius-pill);
+      padding: 0 16px;
+      height: 52px;
+      width: 100%;
+    }
+    .search-box input {
+      border: none;
+      background: transparent;
+      color: var(--on-surface);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      width: 100%;
+    }
+    .search-box input:focus { outline: none; }
+
+    .chips-row {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .chips-row::-webkit-scrollbar { display: none; }
+
+    .chip {
+      width: auto;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--outline-var);
+      background-color: var(--surface-low);
+      color: var(--on-surface-var);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .chip.active {
+      background-color: var(--secondary-cont);
+      color: var(--on-secondary-cont);
+      border-color: transparent;
+    }
+
+    .progs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+      gap: 16px;
+      width: 100%;
+    }
+
+    .prog-card {
+      background-color: var(--surface);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background-color: var(--surface-highest);
+      color: var(--primary);
+      max-width: 100%;
+      white-space: nowrap;
+    }
+
+    .stats-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      background-color: var(--surface-low);
+      padding: 10px 8px;
+      border-radius: var(--radius-inner);
+      text-align: center;
+      width: 100%;
+    }
+
+    .mini-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 48px;
+      padding: 8px;
+      border-radius: var(--radius-inner);
+      background-color: var(--surface-low);
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .mini-bar-item {
+      border-radius: 6px;
+      min-width: 3px;
+      background-color: var(--primary);
+      opacity: 0.85;
+    }
+
+    /* =========================================================================
+       PESTAÑA 3: CREAR PROGRAMA (3 SUBPESTAÑAS)
+       ========================================================================= */
+    .subtabs-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      background-color: var(--surface-high);
+      padding: 5px;
+      border-radius: var(--radius-pill);
+      gap: 4px;
+      width: 100%;
+    }
+
+    .subtab-btn {
+      width: 100%;
+      min-height: 50px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      color: var(--on-surface-var);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 0 6px;
+      white-space: nowrap;
+    }
+    @media (min-width: 440px) {
+      .subtab-btn { font-size: 15px; gap: 6px; padding: 0 10px; }
+    }
+    .subtab-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .subview {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+    }
+    .subview.active {
+      display: flex;
+    }
+
+    .two-col-desktop,
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      width: 100%;
+    }
+    @media (min-width: 960px) {
+      .two-col-desktop,
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .input-m3, .textarea-m3, .select-m3 {
+      width: 100%;
+      max-width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius-inner);
+      border: 2px solid var(--outline-var);
+      background-color: var(--surface-low);
+      color: var(--on-surface);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .input-m3, .select-m3 { min-height: 52px; }
+    .textarea-m3 { min-height: 108px; resize: vertical; }
+    .input-m3:focus, .textarea-m3:focus, .select-m3:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .key-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+    .key-input-row .input-m3 {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .phase-row {
+      background-color: var(--surface-low);
+      border-radius: var(--radius-inner);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .editor-item {
+      background-color: var(--surface);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+
+    /* EDITOR DE INTERVALOS: 2 COLUMNAS EN MÓVIL, 4 COLUMNAS EN DESKTOP */
+    .editor-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+    @media (min-width: 960px) {
+      .editor-grid-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+    }
+
+    .stepper-card {
+      background-color: var(--surface-low);
+      border-radius: var(--radius-inner);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .round-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background-color: var(--surface-highest);
+      color: var(--on-surface);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+    }
+    @media (min-width: 420px) {
+      .round-btn { width: 44px; height: 44px; font-size: 15px; }
+    }
+    .round-btn:active { transform: scale(0.93); }
+
+    /* =========================================================================
+       MODALES ESTRICTOS (display: none por defecto, display: flex con .open)
+       ========================================================================= */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(0, 0, 0, 0.7);
+      align-items: flex-end;
+      justify-content: center;
+    }
+    @media (min-width: 768px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 24px;
+      }
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 580px;
+      background-color: var(--surface);
+      color: var(--on-surface);
+      border-radius: 30px 30px 0 0;
+      padding: 18px 16px 32px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    @media (min-width: 768px) {
+      .modal-sheet {
+        border-radius: 30px;
+        padding: 24px;
+      }
+    }
+
+    .ble-mode-card {
+      width: 100%;
+      background-color: var(--surface-low);
+      border: 2px solid transparent;
+      border-radius: var(--radius-inner);
+      padding: 14px 16px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      font-family: var(--font-sans);
+    }
+    .ble-mode-card.selected {
+      border-color: var(--primary);
+      background-color: var(--primary-cont);
+      color: var(--on-primary-cont);
+    }
+
+    .snackbar {
+      display: none;
+      position: fixed;
+      bottom: calc(var(--bottom-nav-h) + 14px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      background-color: var(--on-surface);
+      color: var(--bg);
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      max-width: 90vw;
+      text-align: center;
+      pointer-events: none;
+    }
+    @media (min-width: 860px) {
+      .snackbar {
+        bottom: 24px;
+        left: calc(50% + (var(--rail-w) / 2));
+      }
+    }
+    .snackbar.open {
+      display: block;
+    }
+  </style>
+</head>
+<body data-palette="blue" data-theme="dark">
+
+  <div class="app-shell">
+    <!-- ==================== NAVIGATION RAIL (TABLET / PC >= 860px) ==================== -->
+    <aside class="nav-rail" aria-label="Navegación principal">
+      <div class="rail-logo">705</div>
+      <button type="button" class="nav-btn active" data-tab="train">
+        <span class="nav-pill">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="15" cy="4" r="2"/><path d="M10 21l2-6 4 2 2 4"/><path d="M7 13l3-4 4 1 3 3"/><path d="M6 17l3-2"/></svg>
+        </span>
+        <span class="nav-txt">Entrenar</span>
+      </button>
+
+      <button type="button" class="nav-btn" data-tab="programs">
+        <span class="nav-pill">
+          <svg class="ico" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        </span>
+        <span class="nav-txt">Programas</span>
+      </button>
+
+      <button type="button" class="nav-btn" data-tab="creator">
+        <span class="nav-pill">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>
+        </span>
+        <span class="nav-txt">Crear</span>
+      </button>
+    </aside>
+
+    <!-- ==================== COLUMNA DE CONTENIDO ==================== -->
+    <div class="content-col">
+      <!-- BARRA SUPERIOR -->
+      <header class="top-bar">
+        <div class="top-bar-inner">
+          <div class="brand-title">
+            <span>ProRun</span>
+            <span class="brand-chip">705 CST</span>
+          </div>
+
+          <div class="top-controls">
+            <button type="button" class="status-pill-btn" data-modal="modalConn">
+              <span id="statusDot" class="dot-ind"></span>
+              <span id="statusText">Simulador</span>
+            </button>
+
+            <button type="button" id="btnVoice" class="circle-icon-btn active" data-action="toggleVoice" title="Guía por voz en español" aria-label="Guía por voz">
+              <svg class="ico" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </button>
+
+            <button type="button" class="circle-icon-btn" data-modal="modalTheme" title="Colores Pixel Material You" aria-label="Colores y tema">
+              <svg class="ico" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- CONTENEDOR DE VISTAS -->
+      <main class="main-container main-content">
+
+        <!-- =================================================================
+             VISTA 1: ENTRENAR
+             ================================================================= -->
+        <section id="view-train" class="tab-view view-section active">
+          <div class="train-grid">
+            <!-- Columna izquierda: 6 métricas + gráfico -->
+            <div class="col-stack">
+              <div class="metrics-6">
+                <div class="metric-box">
+                  <div class="m-lbl">Velocidad</div>
+                  <div><span id="mSpeed" class="m-val mono">0.0</span> <span class="m-unit">km/h</span></div>
+                  <div class="m-sub mono">Obj: <span id="mTargetSpeed">0.0</span> km/h</div>
+                </div>
+
+                <div class="metric-box">
+                  <div class="m-lbl">Ritmo</div>
+                  <div><span id="mPace" class="m-val mono">--:--</span> <span class="m-unit">min/km</span></div>
+                  <div class="m-sub mono">Media: <span id="mAvgPace">--:--</span></div>
+                </div>
+
+                <div class="metric-box">
+                  <div class="m-lbl">Inclinación</div>
+                  <div><span id="mIncline" class="m-val mono">0.0</span> <span class="m-unit">%</span></div>
+                  <div class="m-sub mono">Desnivel: +<span id="mElev">0</span> m</div>
+                </div>
+
+                <div class="metric-box">
+                  <div class="m-lbl">Tiempo</div>
+                  <div><span id="mTime" class="m-val mono">00:00</span></div>
+                  <div class="m-sub">Sesión activa</div>
+                </div>
+
+                <div class="metric-box">
+                  <div class="m-lbl">Distancia</div>
+                  <div><span id="mDist" class="m-val mono">0.00</span> <span class="m-unit">km</span></div>
+                  <div class="m-sub mono">Media: <span id="mAvgSpeed">0.0</span> km/h</div>
+                </div>
+
+                <div class="metric-box">
+                  <div class="m-lbl">Calorías</div>
+                  <div><span id="mCal" class="m-val mono">0</span> <span class="m-unit">kcal</span></div>
+                  <div class="m-sub">Estimación MET</div>
+                </div>
+              </div>
+
+              <!-- Gráfico Canvas del entrenamiento en tiempo real -->
+              <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+                <div class="card-header-wrap">
+                  <strong style="font-size:16px;">Perfil en Tiempo Real</strong>
+                  <div style="display:flex; gap:12px; font-size:13px; font-weight:700;">
+                    <span style="color:var(--primary);">■ Velocidad</span>
+                    <span style="color:var(--tertiary);">■ Inclinación</span>
+                  </div>
+                </div>
+                <div style="width:100%; height:164px; background:var(--surface-low); border-radius:18px; overflow:hidden;">
+                  <canvas id="liveCanvas" style="width:100%; height:100%; display:block;"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Columna derecha: Sesión activa + controles táctiles -->
+            <div class="col-stack">
+              <div class="hero-session">
+                <div class="hero-top">
+                  <div style="min-width:0; flex:1 1 180px;">
+                    <div id="activeProgName" style="font-size:14px; font-weight:700; opacity:0.9;">Quema-Grasas Progresivo (30 min)</div>
+                    <h1 id="activeBlockName" style="font-size:20px; font-weight:800; margin:4px 0;">1/6 · Calentamiento Suave</h1>
+                    <div id="activeBlockTarget" style="font-size:14px; font-weight:700;">Objetivo: 5.5 km/h (10:55 /km) · 1.0%</div>
+                  </div>
+                  <div class="timer-pill-box">
+                    <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--on-surface-var);">Restante</div>
+                    <div id="blockTimer" class="mono" style="font-size:26px; font-weight:800; color:var(--primary);">05:00</div>
+                  </div>
+                </div>
+
+                <div id="progTrack" class="prog-track"></div>
+
+                <div class="next-strip">
+                  <span id="nextBlockLabel" style="min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Siguiente: Activación · 7.2 km/h · 2.0%</span>
+                  <span id="totalRemLabel" class="mono" style="flex-shrink:0;">30:00</span>
+                </div>
+
+                <div class="transport-row">
+                  <button type="button" id="btnStartPause" class="btn btn-lg btn-primary" data-action="startPause">
+                    <span id="startPauseLabel">▶ Iniciar</span>
+                  </button>
+                  <button type="button" class="btn btn-lg btn-tonal" data-action="nextBlock">
+                    <span>⏭ Saltar</span>
+                  </button>
+                  <button type="button" class="btn btn-lg btn-tonal" data-action="stopSession">
+                    <span>■ Parar</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Control Rápido de Velocidad -->
+              <div class="card">
+                <div class="ctrl-head">
+                  <strong style="font-size:17px;">Velocidad (km/h)</strong>
+                  <div style="display:flex; gap:8px;">
+                    <button type="button" class="step-btn" data-action="speedDelta" data-val="-0.2">-0.2</button>
+                    <button type="button" class="step-btn" data-action="speedDelta" data-val="0.2">+0.2</button>
+                  </div>
+                </div>
+                <div id="speedPresets" class="presets-grid"></div>
+              </div>
+
+              <!-- Control Rápido de Inclinación -->
+              <div class="card">
+                <div class="ctrl-head">
+                  <strong style="font-size:17px;">Inclinación (%)</strong>
+                  <div style="display:flex; gap:8px;">
+                    <button type="button" class="step-btn" data-action="inclineDelta" data-val="-0.5">-0.5</button>
+                    <button type="button" class="step-btn" data-action="inclineDelta" data-val="0.5">+0.5</button>
+                  </div>
+                </div>
+                <div id="inclinePresets" class="presets-grid"></div>
+              </div>
+
+              <!-- Parada de Emergencia -->
+              <button type="button" class="btn btn-lg btn-error" data-action="emergencyStop">
+                <span>🛑 PARADA EMERGENCIA (0 km/h · 0%)</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             VISTA 2: PROGRAMAS (16 PREDEFINIDOS + MIS PROGRAMAS)
+             ================================================================= -->
+        <section id="view-programs" class="tab-view view-section">
+          <div>
+            <h1 style="font-size:22px; font-weight:800; margin:0 0 4px 0;">Programas de Entrenamiento</h1>
+            <p style="font-size:14px; color:var(--on-surface-var); margin:0;">
+              16 rutinas predefinidas y todos los entrenamientos que crees y guardes en tu dispositivo.
+            </p>
+          </div>
+
+          <div class="search-box">
+            <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="searchProgInput" placeholder="Buscar programa (HIIT, 5K, cuesta, 12-3-30...)" />
+          </div>
+
+          <div id="catChips" class="chips-row">
+            <button type="button" class="chip active" data-action="filterCat" data-cat="Todos">Todos</button>
+            <button type="button" class="chip" data-action="filterCat" data-cat="Mis Programas">★ Mis Programas (<span id="savedCount">0</span>)</button>
+            <button type="button" class="chip" data-action="filterCat" data-cat="Caminata e Iniciación">Caminata e Iniciación</button>
+            <button type="button" class="chip" data-action="filterCat" data-cat="Quema-Grasas">Quema-Grasas</button>
+            <button type="button" class="chip" data-action="filterCat" data-cat="HIIT y Velocidad">HIIT y Velocidad</button>
+            <button type="button" class="chip" data-action="filterCat" data-cat="Montaña y Fuerza">Montaña y Fuerza</button>
+            <button type="button" class="chip" data-action="filterCat" data-cat="Fondo y Tests">Fondo y Tests</button>
+          </div>
+
+          <div id="programsGrid" class="progs-grid"></div>
+        </section>
+
+        <!-- =================================================================
+             VISTA 3: CREAR PROGRAMA (3 SUB-MODOS)
+             ================================================================= -->
+        <section id="view-creator" class="tab-view view-section">
+          <!-- Sub-pestañas A / B / C -->
+          <div class="subtabs-bar" role="tablist">
+            <button type="button" class="subtab-btn active" data-subtab="gemini">✨ IA Gemini</button>
+            <button type="button" class="subtab-btn" data-subtab="pace">⏱️ Por Ritmo</button>
+            <button type="button" class="subtab-btn" data-subtab="manual">🛠️ Manual</button>
+          </div>
+
+          <!-- SUB-PESTAÑA A: IA GEMINI -->
+          <div id="subview-gemini" class="subview active">
+            <div class="two-col-desktop grid-2">
+              <div class="col-stack">
+                <!-- Configuración API Key y Modelos Reales -->
+                <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+                  <div class="card-header-wrap">
+                    <strong style="font-size:17px;">API Key de Google AI Studio</strong>
+                    <span id="gemKeyBadge" class="cat-badge">Falta clave</span>
+                  </div>
+
+                  <div class="key-input-row">
+                    <input type="password" id="gemApiKeyInput" class="input-m3 mono" placeholder="Pega tu clave AIzaSy..." />
+                    <button type="button" class="circle-icon-btn" style="width:52px; height:52px;" data-action="toggleKeyEye" title="Mostrar u ocultar clave" aria-label="Mostrar u ocultar clave">
+                      <svg class="ico" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                  </div>
+
+                  <div class="btn-row">
+                    <button type="button" class="btn btn-primary" data-action="saveGeminiKey">Guardar clave</button>
+                    <button type="button" id="btnTestGem" class="btn btn-tonal" data-action="testGeminiKey">Probar conexión</button>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="gemModelSelect" style="font-size:13px; font-weight:700; color:var(--on-surface-var);">Modelo de Gemini</label>
+                    <select id="gemModelSelect" class="select-m3">
+                      <option value="gemini-4-hydrogen" selected>gemini-4-hydrogen (Gratis AI Studio)</option>
+                      <option value="gemini-3.8-flash">gemini-3.8-flash (Rápido · Gratis)</option>
+                      <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Ligero)</option>
+                      <option value="gemini-4-neon">gemini-4-neon (Avanzado)</option>
+                      <option value="gemini-4-carbon">gemini-4-carbon (Razonamiento)</option>
+                      <option value="custom">ID de modelo personalizado...</option>
+                    </select>
+
+                    <input type="text" id="gemCustomModelInput" class="input-m3 mono" style="display:none;" placeholder="Ej. gemini-3.8-flash-001" />
+
+                    <button type="button" id="btnDetectModels" class="btn btn-tonal" data-action="detectGeminiModels">
+                      <span>🔄 Detectar modelos de mi clave</span>
+                    </button>
+                  </div>
+
+                  <details style="background:var(--surface-low); padding:14px; border-radius:18px; font-size:14px;">
+                    <summary style="font-weight:800; color:var(--primary); cursor:pointer;">¿Cómo conseguir tu clave gratuita?</summary>
+                    <p style="margin:10px 0 0 0; color:var(--on-surface-var); line-height:1.5;">
+                      La suscripción <strong>Google AI Plus</strong> pertenece a la aplicación web/móvil de Gemini, mientras que las claves API se generan en <strong>Google AI Studio</strong> (<code>aistudio.google.com/apikey</code>) con un <strong>nivel gratuito independiente</strong> y sin tarjeta.<br><br>
+                      1. Entra en <strong>aistudio.google.com/apikey</strong> con tu cuenta de Google.<br>
+                      2. Pulsa <strong>Create API key</strong>, pégala arriba y pulsa <strong>Guardar clave</strong>.<br>
+                      3. Pulsa <strong>Detectar modelos de mi clave</strong> para cargar tus modelos disponibles.
+                    </p>
+                  </details>
+                </div>
+
+                <!-- Prompt del entrenamiento -->
+                <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+                  <strong style="font-size:17px;">Pide tu entrenamiento a Gemini</strong>
+                  <textarea id="gemPromptInput" class="textarea-m3" placeholder="Describe tu entrenamiento...">Entrenamiento piramidal de 30 minutos para mejorar mi ritmo de 5K, con calentamiento suave, tramos progresivos y enfriamiento final.</textarea>
+
+                  <div class="chips-row">
+                    <button type="button" class="chip" data-action="fillGemPrompt" data-prompt="HIIT quema-grasas de 25 minutos con sprints de 45 segundos a ritmo alto y recuperaciones andando, con calentamiento y enfriamiento.">HIIT 25 min</button>
+                    <button type="button" class="chip" data-action="fillGemPrompt" data-prompt="Subida de montaña de 35 minutos alternando inclinaciones entre 4% y 11% a ritmo controlado, con calentamiento y bajada final.">Subida montaña 35 min</button>
+                    <button type="button" class="chip" data-action="fillGemPrompt" data-prompt="Series de 400m rápidas durante 30 minutos con calentamiento suave, recuperaciones de 1 minuto y vuelta a la calma.">Series 400m 30 min</button>
+                  </div>
+
+                  <button type="button" id="btnGenGem" class="btn btn-lg btn-primary" data-action="generateGemini">
+                    <span>✨ Generar programa con IA</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Resultado IA Gemini -->
+              <div class="card-high" style="display:flex; flex-direction:column; gap:14px;">
+                <span class="cat-badge" style="align-self:flex-start;">✨ Vista Previa IA Gemini</span>
+                <h2 id="gemResTitle" style="font-size:19px; font-weight:800; margin:0;">Esperando tu petición...</h2>
+                <p id="gemResDesc" style="font-size:14px; color:var(--on-surface-var); margin:0;">
+                  Pulsa «Generar programa con IA» y Gemini diseñará los intervalos respetando los límites de la ProForm 705 CST (1.0–18.0 km/h · 0–12%).
+                </p>
+
+                <div id="gemResStats" class="stats-3 mono" style="display:none;">
+                  <div><div style="font-size:12px; color:var(--on-surface-var);">Duración</div><strong id="gemResTime">00:00</strong></div>
+                  <div><div style="font-size:12px; color:var(--on-surface-var);">Distancia</div><strong id="gemResDist">0.00 km</strong></div>
+                  <div><div style="font-size:12px; color:var(--on-surface-var);">Ritmo Medio</div><strong id="gemResPace">--:--</strong></div>
+                </div>
+
+                <div id="gemResBlocks" style="display:flex; flex-direction:column; gap:8px;"></div>
+
+                <div id="gemResActions" style="display:none; flex-direction:column; gap:10px;">
+                  <button type="button" class="btn btn-lg btn-primary" data-action="gemRunNow">▶ Entrenar ahora</button>
+                  <div class="btn-row">
+                    <button type="button" class="btn btn-tertiary" data-action="gemSave">Guardar programa</button>
+                    <button type="button" class="btn btn-tonal" data-action="gemEdit">Editar bloques</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-PESTAÑA B: POR RITMO (AUTOMÁTICO) -->
+          <div id="subview-pace" class="subview">
+            <div class="two-col-desktop grid-2">
+              <div class="card" style="display:flex; flex-direction:column; gap:16px;">
+                <div>
+                  <h2 style="font-size:19px; font-weight:800; margin:0 0 4px 0;">⏱️ Generador Automático por Ritmo</h2>
+                  <p style="font-size:14px; color:var(--on-surface-var); margin:0;">
+                    Indica el ritmo medio objetivo, el tiempo total y la inclinación base; calculamos calentamiento, bloque principal y enfriamiento exactos.
+                  </p>
+                </div>
+
+                <div style="background:var(--surface-low); border-radius:18px; padding:16px; text-align:center; display:flex; flex-direction:column; gap:12px;">
+                  <span style="font-size:14px; font-weight:700; color:var(--on-surface-var);">Ritmo medio objetivo</span>
+                  <div>
+                    <div id="paceReadout" class="mono" style="font-size:40px; font-weight:800; color:var(--primary); line-height:1;">5:30</div>
+                    <div id="paceSpeedSub" class="mono" style="font-size:14px; font-weight:700; color:var(--on-surface-var); margin-top:4px;">min/km · 10.9 km/h</div>
+                  </div>
+                  <div style="display:grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap:6px;">
+                    <button type="button" class="step-btn" style="width:100%; min-width:0; padding:0 4px;" data-action="paceDelta" data-val="-15">-15s</button>
+                    <button type="button" class="step-btn" style="width:100%; min-width:0; padding:0 4px;" data-action="paceDelta" data-val="-5">-5s</button>
+                    <button type="button" class="step-btn" style="width:100%; min-width:0; padding:0 4px;" data-action="paceDelta" data-val="5">+5s</button>
+                    <button type="button" class="step-btn" style="width:100%; min-width:0; padding:0 4px;" data-action="paceDelta" data-val="15">+15s</button>
+                  </div>
+                </div>
+
+                <div class="card-header-wrap">
+                  <strong style="font-size:15px;">Tiempo de actividad</strong>
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <button type="button" class="round-btn" data-action="autoTimeDelta" data-val="-5">-5</button>
+                    <span id="autoMinsLabel" class="mono" style="font-size:18px; font-weight:800; min-width:72px; text-align:center;">35 min</span>
+                    <button type="button" class="round-btn" data-action="autoTimeDelta" data-val="5">+5</button>
+                  </div>
+                </div>
+
+                <div class="card-header-wrap">
+                  <strong style="font-size:15px;">Inclinación base</strong>
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <button type="button" class="round-btn" data-action="autoIncDelta" data-val="-0.5">-0.5</button>
+                    <span id="autoIncLabel" class="mono" style="font-size:18px; font-weight:800; min-width:72px; text-align:center;">1.0%</span>
+                    <button type="button" class="round-btn" data-action="autoIncDelta" data-val="0.5">+0.5</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <strong style="font-size:15px;">Tipo de sesión</strong>
+                  <div id="autoStyleRow" style="display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap:6px;">
+                    <button type="button" class="chip active" style="width:100%; justify-content:center; padding:0 6px;" data-action="autoStyle" data-style="steady">Continuo</button>
+                    <button type="button" class="chip" style="width:100%; justify-content:center; padding:0 6px;" data-action="autoStyle" data-style="progressive">Progresivo</button>
+                    <button type="button" class="chip" style="width:100%; justify-content:center; padding:0 6px;" data-action="autoStyle" data-style="fartlek">Fartlek</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-high" style="display:flex; flex-direction:column; gap:14px;">
+                <div class="card-header-wrap">
+                  <h3 id="autoTitle" style="font-size:18px; font-weight:800; margin:0;">Continuo 35' a 5:30 /km</h3>
+                  <span id="autoBadge" class="cat-badge mono">6.36 km · 5:30 /km</span>
+                </div>
+
+                <div id="autoBlocksPreview" style="display:flex; flex-direction:column; gap:8px;"></div>
+
+                <div class="btn-row">
+                  <button type="button" class="btn btn-lg btn-primary" data-action="autoRunNow">▶ Entrenar ahora</button>
+                  <button type="button" class="btn btn-lg btn-tertiary" data-action="autoSave">Guardar programa</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-PESTAÑA C: MANUAL (EDITOR ILIMITADO) -->
+          <div id="subview-manual" class="subview">
+            <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+              <div class="card-header-wrap">
+                <h2 style="font-size:19px; font-weight:800; margin:0;">🛠️ Editor Ilimitado de Intervalos</h2>
+                <button type="button" class="chip" style="height:40px;" data-action="edReset">En blanco</button>
+              </div>
+
+              <div class="grid-2" style="gap:10px;">
+                <input type="text" id="edProgName" class="input-m3" value="Mi Programa por Intervalos" placeholder="Nombre del programa" />
+                <select id="edProgCat" class="select-m3">
+                  <option value="Mis Programas" selected>Categoría: Mis Programas</option>
+                  <option value="Caminata e Iniciación">Categoría: Caminata e Iniciación</option>
+                  <option value="Quema-Grasas">Categoría: Quema-Grasas</option>
+                  <option value="HIIT y Velocidad">Categoría: HIIT y Velocidad</option>
+                  <option value="Montaña y Fuerza">Categoría: Montaña y Fuerza</option>
+                  <option value="Fondo y Tests">Categoría: Fondo y Tests</option>
+                </select>
+              </div>
+
+              <div class="stats-3 mono">
+                <div><div style="font-size:12px; color:var(--on-surface-var);">Duración Total</div><strong id="edSumTime">00:00</strong></div>
+                <div><div style="font-size:12px; color:var(--on-surface-var);">Distancia Est.</div><strong id="edSumDist">0.00 km</strong></div>
+                <div><div style="font-size:12px; color:var(--on-surface-var);">Ritmo Medio</div><strong id="edSumPace">--:--</strong></div>
+              </div>
+
+              <div class="chips-row">
+                <button type="button" class="chip" data-action="edQuickAdd" data-kind="warmup">+ Calentamiento 5 min</button>
+                <button type="button" class="chip" data-action="edQuickAdd" data-kind="sprint">+ Serie Rápida 1 min</button>
+                <button type="button" class="chip" data-action="edQuickAdd" data-kind="recovery">+ Recuperación 2 min</button>
+                <button type="button" class="chip" data-action="edQuickAdd" data-kind="hill">+ Subida 3 min</button>
+                <button type="button" class="chip" data-action="edQuickAdd" data-kind="cooldown">+ Enfriamiento 5 min</button>
+              </div>
+            </div>
+
+            <div id="edBlocksContainer" style="display:flex; flex-direction:column; gap:12px;"></div>
+
+            <div class="card-high btn-row">
+              <button type="button" class="btn btn-lg btn-primary" data-action="edSaveAndRun">▶ Guardar y Entrenar</button>
+              <button type="button" class="btn btn-lg btn-tertiary" data-action="edSaveOnly">Guardar programa</button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== BARRA DE NAVEGACIÓN INFERIOR (MÓVIL < 860px) ==================== -->
+  <nav class="bottom-nav" aria-label="Navegación móvil">
+    <div class="bottom-nav-grid">
+      <button type="button" class="nav-btn active" data-tab="train">
+        <span class="nav-pill">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="15" cy="4" r="2"/><path d="M10 21l2-6 4 2 2 4"/><path d="M7 13l3-4 4 1 3 3"/><path d="M6 17l3-2"/></svg>
+        </span>
+        <span class="nav-txt">Entrenar</span>
+      </button>
+
+      <button type="button" class="nav-btn" data-tab="programs">
+        <span class="nav-pill">
+          <svg class="ico" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        </span>
+        <span class="nav-txt">Programas</span>
+      </button>
+
+      <button type="button" class="nav-btn" data-tab="creator">
+        <span class="nav-pill">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>
+        </span>
+        <span class="nav-txt">Crear</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODAL 1: CONEXIÓN BLUETOOTH MULTI-MODO ==================== -->
+  <div id="modalConn" class="modal-backdrop">
+    <div class="modal-sheet" role="dialog" aria-modal="true">
+      <div class="card-header-wrap">
+        <h2 style="font-size:19px; font-weight:800; margin:0;">Conexión ProForm 705 CST</h2>
+        <button type="button" class="circle-icon-btn" data-close-modal="modalConn" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button type="button" class="ble-mode-card selected" data-action="selectBleMode" data-mode="simulator">
+          <div style="font-size:15px; font-weight:800;">1. Modo Simulador (Activo por defecto)</div>
+          <div style="font-size:13px; opacity:0.85;">Prueba cualquier programa y telemetría realista sin cinta física.</div>
+        </button>
+
+        <button type="button" class="ble-mode-card" data-action="selectBleMode" data-mode="ftms">
+          <div style="font-size:15px; font-weight:800;">2. Bluetooth FTMS Estándar (0x1826)</div>
+          <div style="font-size:13px; opacity:0.85;">Conecta con el puente QZ Fitness u otras cintas FTMS (lectura 0x2ACD y control 0x2AD9).</div>
+        </button>
+
+        <button type="button" class="ble-mode-card" data-action="selectBleMode" data-mode="proform">
+          <div style="font-size:15px; font-weight:800;">3. Bluetooth Directo ProForm (0x1533)</div>
+          <div style="font-size:13px; opacity:0.85;">Escaneo directo experimental con visor hexadecimal TX/RX.</div>
+        </button>
+      </div>
+
+      <button type="button" id="btnBleAction" class="btn btn-lg btn-primary" data-action="executeBle">
+        <span>Simulador Activo</span>
+      </button>
+
+      <details style="background:var(--surface-low); padding:12px 14px; border-radius:18px; font-size:13px;">
+        <summary style="font-weight:800; cursor:pointer;">Consola Hexadecimal TX / RX</summary>
+        <div id="hexLog" class="mono" style="margin-top:8px; max-height:110px; overflow-y:auto; font-size:12px; color:var(--on-surface-var);">
+          [SYS] Listo.
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: PALETAS Y TEMA MATERIAL YOU ==================== -->
+  <div id="modalTheme" class="modal-backdrop">
+    <div class="modal-sheet" role="dialog" aria-modal="true">
+      <div class="card-header-wrap">
+        <h2 style="font-size:19px; font-weight:800; margin:0;">Colores Pixel Material You</h2>
+        <button type="button" class="circle-icon-btn" data-close-modal="modalTheme" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div style="display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap:8px;">
+        <button type="button" class="btn btn-tonal" style="padding:0 8px; font-size:14px;" data-action="setPalette" data-pal="blue">Pixel Azul</button>
+        <button type="button" class="btn btn-tonal" style="padding:0 8px; font-size:14px;" data-action="setPalette" data-pal="sage">Salvia</button>
+        <button type="button" class="btn btn-tonal" style="padding:0 8px; font-size:14px;" data-action="setPalette" data-pal="coral">Coral</button>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" data-action="setTheme" data-theme="dark">Modo Oscuro</button>
+        <button type="button" class="btn btn-tonal" data-action="setTheme" data-theme="light">Modo Claro</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SNACKBAR ==================== -->
+  <div id="snackbar" class="snackbar" role="status" aria-live="polite"></div>
+
+  <!-- ==================== JAVASCRIPT AUTOCONTENIDO ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const KEYS = {
+        PROGRAMS: 'prorun705_saved_programs_v3',
+        UI: 'prorun705_ui_v3',
+        GEM_KEY: 'prorun705_gemini_key_v3',
+        GEM_MODEL: 'prorun705_gemini_model_v3'
+      };
+
+      // 16 PROGRAMAS PREDEFINIDOS COMPLETOS
+      const PRESET_PROGRAMS = [
+        {
+          id: 'pr01', title: '1. Protocolo 12-3-30 (36 min)', category: 'Caminata e Iniciación',
+          description: '3 min rampa + 30 min caminata constante a 4.8 km/h y 12% inclinación + 3 min calma.',
+          blocks: [
+            { name: 'Rampa Inicial', duration: 180, speed: 4.4, incline: 6.0 },
+            { name: 'Bloque 12-3-30', duration: 1800, speed: 4.8, incline: 12.0 },
+            { name: 'Vuelta a la Calma', duration: 180, speed: 4.0, incline: 0.0 }
+          ]
+        },
+        {
+          id: 'pr02', title: '2. Caminata Activa 30 min', category: 'Caminata e Iniciación',
+          description: 'Sesión suave con ligeros cambios de pendiente ideal para empezar o recuperar.',
+          blocks: [
+            { name: 'Paseo Suave', duration: 300, speed: 4.2, incline: 0.5 },
+            { name: 'Paso Ligero', duration: 600, speed: 5.2, incline: 1.5 },
+            { name: 'Repecho Moderado', duration: 480, speed: 5.4, incline: 3.5 },
+            { name: 'Enfriamiento', duration: 420, speed: 4.2, incline: 0.0 }
+          ]
+        },
+        {
+          id: 'pr03', title: '3. Quema-Grasas Progresivo (30 min)', category: 'Quema-Grasas',
+          description: 'Subida gradual de inclinación (1% a 6%) en zona aeróbica lipolítica.',
+          blocks: [
+            { name: 'Calentamiento Suave', duration: 300, speed: 5.5, incline: 1.0 },
+            { name: 'Activación', duration: 300, speed: 7.2, incline: 2.0 },
+            { name: 'Subida 4%', duration: 300, speed: 7.5, incline: 4.0 },
+            { name: 'Pico 6%', duration: 300, speed: 7.8, incline: 6.0 },
+            { name: 'Consolidación', duration: 300, speed: 7.5, incline: 3.0 },
+            { name: 'Vuelta a la Calma', duration: 300, speed: 5.0, incline: 0.0 }
+          ]
+        },
+        {
+          id: 'pr04', title: '4. HIIT 30/30 Explosivo (22 min)', category: 'HIIT y Velocidad',
+          description: '10 sprints de 30s a 13.5 km/h alternados con 30s de recuperación suave.',
+          blocks: (() => {
+            const b = [{ name: 'Calentamiento', duration: 360, speed: 7.5, incline: 1.0 }];
+            for (let i = 1; i <= 10; i++) {
+              b.push({ name: `Sprint #${i}`, duration: 30, speed: 13.5, incline: 1.5 });
+              b.push({ name: `Recuperación #${i}`, duration: 30, speed: 6.5, incline: 1.0 });
+            }
+            b.push({ name: 'Enfriamiento', duration: 360, speed: 5.0, incline: 0.0 });
+            return b;
+          })()
+        },
+        {
+          id: 'pr05', title: '5. Series Noruegas 4x4 (38 min)', category: 'HIIT y Velocidad',
+          description: '4 intervalos de 4 minutos a ritmo intenso con 3 minutos de trote suave.',
+          blocks: [
+            { name: 'Calentamiento', duration: 420, speed: 7.5, incline: 1.0 },
+            { name: 'Serie 1 (4m)', duration: 240, speed: 12.6, incline: 1.5 },
+            { name: 'Recuperación 1', duration: 180, speed: 7.0, incline: 1.0 },
+            { name: 'Serie 2 (4m)', duration: 240, speed: 12.8, incline: 1.5 },
+            { name: 'Recuperación 2', duration: 180, speed: 7.0, incline: 1.0 },
+            { name: 'Serie 3 (4m)', duration: 240, speed: 13.0, incline: 1.5 },
+            { name: 'Recuperación 3', duration: 180, speed: 7.0, incline: 1.0 },
+            { name: 'Serie 4 (4m)', duration: 240, speed: 13.2, incline: 1.5 },
+            { name: 'Enfriamiento', duration: 360, speed: 5.5, incline: 0.0 }
+          ]
+        },
+        {
+          id: 'pr06', title: '6. Pirámide de Velocidad (28 min)', category: 'HIIT y Velocidad',
+          description: 'Escalera ascendente y descendente de 1, 2, 3, 2 y 1 minutos.',
+          blocks: [
+            { name: 'Calentamiento', duration: 300, speed: 7.2, incline: 1.0 },
+            { name: '1 min Rápido', duration: 60, speed: 11.8, incline: 1.0 },
+            { name: '1 min Suave', duration: 60, speed: 7.2, incline: 1.0 },
+            { name: '2 min Rápido', duration: 120, speed: 12.2, incline: 1.0 },
+            { name: '1.5 min Suave', duration: 90, speed: 7.2, incline: 1.0 },
+            { name: '3 min Fuerte', duration: 180, speed: 12.6, incline: 1.5 },
+            { name: '1.5 min Suave', duration: 90, speed: 7.2, incline: 1.0 },
+            { name: '2 min Rápido', duration: 120, speed: 12.4, incline: 1.0 },
+            { name: '1 min Suave', duration: 60, speed: 7.2, incline: 1.0 },
+            { name: '1 min Final', duration: 60, speed: 13.2, incline: 1.0 },
+            { name: 'Enfriamiento', duration: 360, speed: 5.2, incline: 0.0 }
+          ]
+        },
+        {
+          id: 'pr07', title: '7. Ascenso de Colinas (35 min)', category: 'Montaña y Fuerza',
+          description: 'Puertos progresivos al 4%, 7% y 10% con tramos de recuperación en llano.',
+          blocks: [
+            { name: 'Aproximación', duration: 300, speed: 6.8, incline: 1.0 },
+            { name: 'Puerto 4%', duration: 240, speed: 7.5, incline: 4.0 },
+            { name: 'Descanso Llano', duration: 180, speed: 6.5, incline: 1.0 },
+            { name: 'Puerto 7%', duration: 240, speed: 7.0, incline: 7.0 },
+            { name: 'Descanso Llano', duration: 180, speed: 6.5, incline: 1.0 },
+            { name: 'Cima 10%', duration: 300, speed: 6.4, incline: 10.0 },
+            { name: 'Falso Llano', duration: 300, speed: 8.0, incline: 2.0 },
+            { name: 'Enfriamiento', duration: 360, speed: 5.0, incline: 0.0 }
+          ]
+        },
+        {
+          id: 'pr08', title: '8. Simulador Trail 10% (32 min)', category: 'Montaña y Fuerza',
+          description: 'Cambios constantes de pendiente simulando un recorrido rompepiernas.',
+          blocks: [
+            { name: 'Inicio Sendero', duration: 300, speed: 7.0, incline: 1.5 },
+            { name: 'Rampa 6%', duration: 180, speed: 7.4, incline: 6.0 },
+            { name: 'Llanura Rápida', duration: 180, speed: 9.6, incline: 0.5 },
+            { name: 'Muro 10%', duration: 240, speed: 6.2, incline: 10.0 },
+            { name: 'Bajada Fluida', duration: 240, speed: 10.0, incline: 0.5 },
+            { name: 'Cresta 8%', duration: 240, speed: 6.8, incline: 8.0 },
+            { name: 'Cierre Llano', duration: 240, speed: 9.8, incline: 1.0 },
+            { name: 'Enfriamiento', duration: 300, speed: 5.0, incline: 0.0 }
+          ]
+        },
+        {
+          id: 'pr09', title: '9. Rodaje Base 5K (30 min)', category: 'Fondo y Tests',
+          description: 'Ritmo aeróbico estable para construir base cardiovascular.',
+          blocks: [
+            { name: 'Calentamiento', duration: 300, speed: 7.5, incline: 1.0 },
+            { name: 'Crucero 5K', duration: 1200, speed: 9.8, incline: 1.0 },
+            { name: 'Enfriamiento', duration: 300, speed: 5.5, incline: 0.0 }
+          ]
+        },
+        {
+          id: 'pr10', title: '10. Progresivo 10K (45 min)', category: 'Fondo y Tests',
+          description: 'Aumenta la velocidad cada 9 minutos hasta terminar a ritmo de competición.',
+          blocks: [
+            { name: 'Bloque 1 Suave', duration: 540, speed: 8.4, incline: 1.0 },
+            { name: 'Bloque 2 Medio', duration: 540, speed: 9.4, incline: 1.0 },
+            { name: 'Bloque 3 Vivo', duration: 540, speed: 10.2, incline: 1.0 },
+            { name: 'Bloque 4 Umbral', duration: 540, speed: 11.0, incline: 1.0 },
+            { name: 'Bloque 5 Final', duration: 540, speed: 11.8, incline: 0.5 }
+          ]
+        },
+        {
+          id: 'pr11', title: '11. Fartlek Sueco (32 min)', category: 'Quema-Grasas',
+          description: 'Juego de velocidades variadas en pirámide de 1 a 4 minutos.',
+          blocks: [
+            { name: 'Calentamiento', duration: 300, speed: 7.0, incline: 1.0 },
+            { name: 'Fartlek 1m', duration: 60, speed: 10.8, incline: 1.5 },
+            { name: 'Trote 1m', duration: 60, speed: 7.5, incline: 1.0 },
+            { name: 'Fartlek 2m', duration: 120, speed: 11.2, incline: 2.0 },
+            { name: 'Trote 1m', duration: 60, speed: 7.5, incline: 1.0 },
+            { name: 'Fartlek 4m', duration: 240, speed: 11.8, incline: 2.5 },
+            { name: 'Trote 2m', duration: 120, speed: 7.5, incline: 1.0 },
+            { name: 'Fartlek 2m', duration: 120, speed: 11.4, incline: 1.5 },
+            { name: 'Trote 1m', duration: 60, speed: 7.5, incline: 1.0 },
+            { name: 'Fartlek 1m', duration: 60, speed: 12.5, incline: 1.0 },
+            { name: 'Enfriamiento', duration: 300, speed: 5.2, incline: 0.0 }
+          ]
+        },
+        {
+          id: 'pr12', title: '12. Test de Cooper 12 min (22 min)', category: 'Fondo y Tests',
+          description: '5 min calentamiento + 12 min esfuerzo máximo sostenido + 5 min calma.',
+          blocks: [
+            { name: 'Calentamiento', duration: 300, speed: 7.2, incline: 1.0 },
+            { name: 'TEST COOPER 12 MIN', duration: 720, speed: 12.0, incline: 1.0 },
+            { name: 'Vuelta a la Calma', duration: 300, speed: 5.0, incline: 0.0 }
+          ]
+        },
+        {
+          id: 'pr13', title: '13. Recuperación Suave (25 min)', category: 'Caminata e Iniciación',
+          description: 'Trote muy ligero y caminata para soltar piernas tras días exigentes.',
+          blocks: [
+            { name: 'Caminata Suave', duration: 300, speed: 4.5, incline: 0.5 },
+            { name: 'Trote Regenerativo', duration: 900, speed: 6.8, incline: 0.5 },
+            { name: 'Paseo Final', duration: 300, speed: 4.2, incline: 0.0 }
+          ]
+        },
+        {
+          id: 'pr14', title: '14. Intervalos Tabata Running (16 min)', category: 'HIIT y Velocidad',
+          description: '2 rondas de 8x(20s sprint rápido + 10s descanso) con calentamiento.',
+          blocks: (() => {
+            const b = [{ name: 'Calentamiento', duration: 300, speed: 7.5, incline: 1.0 }];
+            for (let i = 1; i <= 8; i++) {
+              b.push({ name: `Tabata R1 #${i}`, duration: 20, speed: 14.5, incline: 1.0 });
+              b.push({ name: 'Descanso 10s', duration: 10, speed: 5.5, incline: 1.0 });
+            }
+            b.push({ name: 'Pausa Ronda', duration: 120, speed: 6.5, incline: 1.0 });
+            for (let i = 1; i <= 8; i++) {
+              b.push({ name: `Tabata R2 #${i}`, duration: 20, speed: 14.5, incline: 1.5 });
+              b.push({ name: 'Descanso 10s', duration: 10, speed: 5.5, incline: 1.0 });
+            }
+            b.push({ name: 'Enfriamiento', duration: 300, speed: 5.0, incline: 0.0 });
+            return b;
+          })()
+        },
+        {
+          id: 'pr15', title: '15. Cuestas Cortas Explosivas (26 min)', category: 'Montaña y Fuerza',
+          description: '8 repeticiones de 45 segundos al 8% de pendiente con 75s de recuperación.',
+          blocks: (() => {
+            const b = [{ name: 'Calentamiento', duration: 360, speed: 7.2, incline: 1.0 }];
+            for (let i = 1; i <= 8; i++) {
+              b.push({ name: `Cuesta #${i}`, duration: 45, speed: 10.2, incline: 8.0 });
+              b.push({ name: `Recuperación #${i}`, duration: 75, speed: 6.2, incline: 1.0 });
+            }
+            b.push({ name: 'Enfriamiento', duration: 240, speed: 5.0, incline: 0.0 });
+            return b;
+          })()
+        },
+        {
+          id: 'pr16', title: '16. Tirada Larga Aeróbica (50 min)', category: 'Fondo y Tests',
+          description: 'Sesión continua de resistencia con cambios suaves de inclinación.',
+          blocks: [
+            { name: 'Calentamiento', duration: 420, speed: 7.4, incline: 1.0 },
+            { name: 'Tramo Base 1', duration: 900, speed: 8.8, incline: 1.0 },
+            { name: 'Tramo Ondulado', duration: 600, speed: 8.6, incline: 2.5 },
+            { name: 'Tramo Base 2', duration: 720, speed: 9.0, incline: 1.0 },
+            { name: 'Enfriamiento', duration: 360, speed: 5.2, incline: 0.0 }
+          ]
+        }
+      ];
+
+      // ESTADO CENTRAL
+      const state = {
+        mode: 'simulator',
+        connected: true,
+        bleDevice: null,
+        ftmsControlChar: null,
+        ftmsDataChar: null,
+        proformWriteChar: null,
+
+        running: false,
+        paused: false,
+        voiceEnabled: true,
+
+        currentSpeed: 0.0,
+        targetSpeed: 0.0,
+        currentIncline: 0.0,
+        targetIncline: 0.0,
+        elapsedSeconds: 0,
+        distanceKm: 0.0,
+        elevationGainM: 0.0,
+        calories: 0.0,
+
+        activeProgram: JSON.parse(JSON.stringify(PRESET_PROGRAMS[2])),
+        currentBlockIdx: 0,
+        blockElapsedSec: 0,
+        warned5Sec: false,
+
+        catFilter: 'Todos',
+        searchQuery: '',
+        savedPrograms: [],
+
+        geminiApiKey: '',
+        geminiModel: 'gemini-4-hydrogen',
+        geminiResult: null,
+
+        autoPaceSec: 330,
+        autoMins: 35,
+        autoBaseInc: 1.0,
+        autoStyle: 'steady',
+        autoResult: null,
+
+        editorBlocks: [
+          { name: 'Calentamiento', duration: 300, speed: 6.5, incline: 1.0 },
+          { name: 'Bloque Principal', duration: 600, speed: 10.2, incline: 1.0 },
+          { name: 'Enfriamiento', duration: 300, speed: 5.0, incline: 0.0 }
+        ]
+      };
+
+      // =========================================================================
+      // UTILIDADES SEGURAS (TRY / CATCH)
+      // =========================================================================
+      function safeGetStorage(key, fallback) {
+        try {
+          const v = localStorage.getItem(key);
+          return v !== null ? v : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeSetStorage(key, val) {
+        try {
+          localStorage.setItem(key, val);
+        } catch (e) {}
+      }
+
+      function vibrateSafe(ms) {
+        try {
+          if (navigator.vibrate) navigator.vibrate(ms || 12);
+        } catch (e) {}
+      }
+
+      function speakEs(text) {
+        if (!state.voiceEnabled) return;
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = 'es-ES';
+            u.rate = 1.04;
+            window.speechSynthesis.speak(u);
+          }
+        } catch (e) {}
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('snackbar');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('open');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('open'), 3200);
+      }
+
+      function fmtTime(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      }
+
+      function fmtPaceFromSec(secPerKm) {
+        if (!secPerKm || !isFinite(secPerKm) || secPerKm <= 0) return '--:--';
+        const r = Math.round(secPerKm);
+        return `${Math.floor(r / 60)}:${String(r % 60).padStart(2, '0')}`;
+      }
+
+      function speedToPace(kmh) {
+        if (!kmh || kmh < 0.5) return '--:--';
+        return fmtPaceFromSec(3600 / kmh);
+      }
+
+      function calcSummary(prog) {
+        if (!prog || !prog.blocks || prog.blocks.length === 0) {
+          return { totalSec: 0, km: 0, avgSpeed: 0, avgPace: '--:--' };
+        }
+        let totalSec = 0;
+        let km = 0;
+        prog.blocks.forEach(b => {
+          totalSec += b.duration;
+          km += b.speed * (b.duration / 3600);
+        });
+        const avgSpeed = totalSec > 0 ? km / (totalSec / 3600) : 0;
+        return { totalSec, km, avgSpeed, avgPace: speedToPace(avgSpeed) };
+      }
+
+      function logHex(msg) {
+        const box = document.getElementById('hexLog');
+        if (!box) return;
+        const line = document.createElement('div');
+        line.textContent = msg;
+        box.appendChild(line);
+        if (box.children.length > 50) box.removeChild(box.firstChild);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      // =========================================================================
+      // MODALES Y NAVEGACIÓN (SIN CAPAS BLOQUEANTES)
+      // =========================================================================
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      }
+
+      function switchTab(tabName) {
+        document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+        const target = document.getElementById(`view-${tabName}`);
+        if (target) target.classList.add('active');
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabName);
+        });
+
+        if (tabName === 'train') drawLiveCanvas();
+        if (tabName === 'programs') renderPrograms();
+        if (tabName === 'creator') {
+          buildAutoPaceProgram();
+          renderManualEditor();
+        }
+      }
+
+      function switchSubtab(subName) {
+        document.querySelectorAll('.subview').forEach(sv => sv.classList.remove('active'));
+        const target = document.getElementById(`subview-${subName}`);
+        if (target) target.classList.add('active');
+
+        document.querySelectorAll('.subtab-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.subtab === subName);
+        });
+      }
+
+      // =========================================================================
+      // BLUETOOTH MULTI-MODO Y CONTROL DE CINTA
+      // =========================================================================
+      function updateConnUI() {
+        const dot = document.getElementById('statusDot');
+        const txt = document.getElementById('statusText');
+        const btn = document.getElementById('btnBleAction');
+
+        if (state.mode === 'simulator') {
+          dot.className = 'dot-ind';
+          txt.textContent = 'Simulador';
+          btn.textContent = 'Simulador Activo';
+        } else if (state.connected && state.bleDevice) {
+          dot.className = 'dot-ind ok';
+          txt.textContent = state.bleDevice.name || 'Conectado';
+          btn.textContent = 'Desconectar Cinta';
+        } else {
+          dot.className = 'dot-ind err';
+          txt.textContent = 'Sin conectar';
+          btn.textContent = 'Buscar Dispositivo Bluetooth';
+        }
+      }
+
+      async function handleBleConnect() {
+        if (state.mode === 'simulator') {
+          state.connected = true;
+          updateConnUI();
+          closeModal('modalConn');
+          showToast('Modo Simulador listo');
+          return;
+        }
+
+        if (state.connected && state.bleDevice) {
+          try { state.bleDevice.gatt.disconnect(); } catch (e) {}
+          state.bleDevice = null;
+          state.connected = false;
+          updateConnUI();
+          showToast('Bluetooth desconectado');
+          return;
+        }
+
+        try {
+          if (!navigator.bluetooth) {
+            showToast('Este navegador no soporta Web Bluetooth. Usa Chrome o el Simulador.');
+            return;
+          }
+
+          if (state.mode === 'ftms') {
+            logHex('[TX] Buscando FTMS 0x1826...');
+            const dev = await navigator.bluetooth.requestDevice({
+              filters: [{ services: [0x1826] }],
+              optionalServices: [0x1826]
+            });
+            dev.addEventListener('gattserverdisconnected', () => {
+              state.connected = false;
+              updateConnUI();
+            });
+            const srv = await dev.gatt.connect();
+            const svc = await srv.getPrimaryService(0x1826);
+            const dataChar = await svc.getCharacteristic(0x2acd);
+            const ctrlChar = await svc.getCharacteristic(0x2ad9);
+
+            await dataChar.startNotifications();
+            dataChar.addEventListener('characteristicvaluechanged', ev => {
+              try {
+                const dv = ev.target.value;
+                if (dv.byteLength < 4) return;
+                const flags = dv.getUint16(0, true);
+                let off = 2;
+                if ((flags & 1) === 0 && off + 2 <= dv.byteLength) {
+                  state.currentSpeed = +(dv.getUint16(off, true) * 0.01).toFixed(1);
+                  off += 2;
+                }
+                if ((flags & 2) !== 0) off += 2;
+                if ((flags & 4) !== 0 && off + 3 <= dv.byteLength) {
+                  const m = dv.getUint8(off) | (dv.getUint8(off + 1) << 8) | (dv.getUint8(off + 2) << 16);
+                  state.distanceKm = +(m / 1000).toFixed(3);
+                  off += 3;
+                }
+                if ((flags & 8) !== 0 && off + 4 <= dv.byteLength) {
+                  state.currentIncline = +(dv.getInt16(off, true) * 0.1).toFixed(1);
+                }
+              } catch (e) {}
+            });
+
+            state.bleDevice = dev;
+            state.ftmsDataChar = dataChar;
+            state.ftmsControlChar = ctrlChar;
+            state.connected = true;
+            await ctrlChar.writeValue(new Uint8Array([0x00]));
+            logHex('[RX] Control FTMS concedido');
+            updateConnUI();
+            closeModal('modalConn');
+            showToast(`Conectado a ${dev.name || 'Cinta FTMS'}`);
+          } else {
+            const SVC = '00001533-1412-efde-1523-785feabcd123';
+            const WR = '00001534-1412-efde-1523-785feabcd123';
+            const NT = '00001535-1412-efde-1523-785feabcd123';
+            logHex('[TX] Buscando ProForm 0x1533...');
+            const dev = await navigator.bluetooth.requestDevice({
+              filters: [{ services: [SVC] }],
+              optionalServices: [SVC]
+            });
+            dev.addEventListener('gattserverdisconnected', () => {
+              state.connected = false;
+              updateConnUI();
+            });
+            const srv = await dev.gatt.connect();
+            const svc = await srv.getPrimaryService(SVC);
+            state.proformWriteChar = await svc.getCharacteristic(WR);
+            const ntChar = await svc.getCharacteristic(NT);
+            await ntChar.startNotifications();
+            ntChar.addEventListener('characteristicvaluechanged', ev => {
+              const hex = Array.from(new Uint8Array(ev.target.value.buffer)).map(b => b.toString(16).padStart(2, '0')).join(' ');
+              logHex(`[RX] ${hex}`);
+            });
+            state.bleDevice = dev;
+            state.connected = true;
+            updateConnUI();
+            closeModal('modalConn');
+            showToast(`Enlazado con ${dev.name || 'ProForm 705 CST'}`);
+          }
+        } catch (err) {
+          logHex(`[ERR] ${err.message}`);
+          showToast(`Error BLE: ${err.message}`);
+        }
+      }
+
+      async function setSpeed(kmh) {
+        const val = Math.max(0, Math.min(18.0, Math.round(kmh * 10) / 10));
+        state.targetSpeed = val;
+        document.getElementById('mTargetSpeed').textContent = val.toFixed(1);
+        document.querySelectorAll('#speedPresets .preset-pill').forEach(b => {
+          b.classList.toggle('selected', Math.abs(parseFloat(b.dataset.val) - val) < 0.05);
+        });
+
+        try {
+          if (state.mode === 'ftms' && state.ftmsControlChar) {
+            const raw = Math.round(val * 100);
+            const pkt = new Uint8Array([0x02, raw & 0xff, (raw >> 8) & 0xff]);
+            logHex(`[TX] FTMS Speed ${val} km/h`);
+            await state.ftmsControlChar.writeValue(pkt);
+          } else if (state.mode === 'proform' && state.proformWriteChar) {
+            const raw = Math.round(val * 100);
+            const pkt = new Uint8Array([0xff, 0x05, 0x02, 0x04, 0x02, raw & 0xff, (raw >> 8) & 0xff]);
+            logHex(`[TX] ProForm Speed ${val} km/h`);
+            await state.proformWriteChar.writeValue(pkt);
+          }
+        } catch (e) {}
+      }
+
+      async function setIncline(pct) {
+        const val = Math.max(0, Math.min(12.0, Math.round(pct * 2) / 2));
+        state.targetIncline = val;
+        document.querySelectorAll('#inclinePresets .preset-pill').forEach(b => {
+          b.classList.toggle('selected', Math.abs(parseFloat(b.dataset.val) - val) < 0.1);
+        });
+
+        try {
+          if (state.mode === 'ftms' && state.ftmsControlChar) {
+            const raw = Math.round(val * 10);
+            const buf = new ArrayBuffer(3);
+            const dv = new DataView(buf);
+            dv.setUint8(0, 0x03);
+            dv.setInt16(1, raw, true);
+            logHex(`[TX] FTMS Incline ${val}%`);
+            await state.ftmsControlChar.writeValue(new Uint8Array(buf));
+          } else if (state.mode === 'proform' && state.proformWriteChar) {
+            const raw = Math.round(val * 100);
+            const buf = new ArrayBuffer(7);
+            const dv = new DataView(buf);
+            dv.setUint8(0, 0xff);
+            dv.setUint8(1, 0x05);
+            dv.setUint8(2, 0x02);
+            dv.setUint8(3, 0x04);
+            dv.setUint8(4, 0x03);
+            dv.setInt16(5, raw, true);
+            logHex(`[TX] ProForm Incline ${val}%`);
+            await state.proformWriteChar.writeValue(new Uint8Array(buf));
+          }
+        } catch (e) {}
+      }
+
+      // =========================================================================
+      // MOTOR DE ENTRENAMIENTO Y CANVAS EN VIVO
+      // =========================================================================
+      function loadProgram(prog, autoStart) {
+        state.activeProgram = JSON.parse(JSON.stringify(prog));
+        state.currentBlockIdx = 0;
+        state.blockElapsedSec = 0;
+        state.warned5Sec = false;
+        state.elapsedSeconds = 0;
+        state.distanceKm = 0;
+        state.elevationGainM = 0;
+        state.calories = 0;
+
+        if (state.activeProgram.blocks.length > 0) {
+          const b0 = state.activeProgram.blocks[0];
+          state.targetSpeed = b0.speed;
+          state.targetIncline = b0.incline;
+          document.getElementById('mTargetSpeed').textContent = b0.speed.toFixed(1);
+        }
+
+        if (autoStart) {
+          state.running = true;
+          state.paused = false;
+          applyBlock(true);
+        } else {
+          state.running = false;
+          state.paused = false;
+        }
+
+        renderActiveBanner();
+        drawLiveCanvas();
+      }
+
+      async function applyBlock(announce) {
+        const p = state.activeProgram;
+        if (!p || !p.blocks[state.currentBlockIdx]) return;
+        const b = p.blocks[state.currentBlockIdx];
+        await setSpeed(b.speed);
+        await setIncline(b.incline);
+        if (announce) {
+          speakEs(`${b.name}. Velocidad ${b.speed.toFixed(1)} kilómetros por hora, inclinación ${b.incline.toFixed(1)} por ciento.`);
+        }
+      }
+
+      function renderActiveBanner() {
+        const p = state.activeProgram;
+        if (!p || !p.blocks || p.blocks.length === 0) return;
+
+        const total = p.blocks.length;
+        const idx = Math.min(state.currentBlockIdx, total - 1);
+        const cur = p.blocks[idx];
+        const nxt = idx + 1 < total ? p.blocks[idx + 1] : null;
+        const rem = Math.max(0, cur.duration - state.blockElapsedSec);
+
+        document.getElementById('activeProgName').textContent = p.title;
+        document.getElementById('activeBlockName').textContent = `${idx + 1}/${total} · ${cur.name}`;
+        document.getElementById('activeBlockTarget').textContent = `Objetivo: ${cur.speed.toFixed(1)} km/h (${speedToPace(cur.speed)} /km) · ${cur.incline.toFixed(1)}%`;
+        document.getElementById('blockTimer').textContent = fmtTime(rem);
+        document.getElementById('nextBlockLabel').textContent = nxt
+          ? `Siguiente: ${nxt.name} · ${nxt.speed.toFixed(1)} km/h · ${nxt.incline.toFixed(1)}%`
+          : 'Último bloque del entrenamiento';
+
+        const sum = calcSummary(p);
+        let done = state.blockElapsedSec;
+        for (let i = 0; i < idx; i++) done += p.blocks[i].duration;
+        document.getElementById('totalRemLabel').textContent = fmtTime(Math.max(0, sum.totalSec - done));
+
+        const track = document.getElementById('progTrack');
+        track.innerHTML = '';
+        p.blocks.forEach((b, i) => {
+          const seg = document.createElement('div');
+          seg.className = 'prog-seg';
+          seg.style.flexGrow = String(b.duration);
+          const fill = document.createElement('div');
+          fill.className = 'prog-seg-fill';
+          if (i < idx) fill.style.width = '100%';
+          else if (i === idx) fill.style.width = `${Math.min(100, (state.blockElapsedSec / b.duration) * 100)}%`;
+          seg.appendChild(fill);
+          track.appendChild(seg);
+        });
+
+        document.getElementById('startPauseLabel').textContent = state.running ? '⏸ Pausar' : (state.paused ? '▶ Seguir' : '▶ Iniciar');
+      }
+
+      function drawLiveCanvas() {
+        const canvas = document.getElementById('liveCanvas');
+        if (!canvas || !canvas.parentElement) return;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.floor(rect.width * dpr);
+        canvas.height = Math.floor(rect.height * dpr);
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        const w = rect.width;
+        const h = rect.height;
+        const padL = 28;
+        const padR = 10;
+        const padT = 12;
+        const padB = 20;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+
+        const cs = getComputedStyle(document.body);
+        const cPrim = cs.getPropertyValue('--primary').trim() || '#8FCAFF';
+        const cTert = cs.getPropertyValue('--tertiary').trim() || '#84D996';
+        const cOut = cs.getPropertyValue('--outline-var').trim() || '#2A3646';
+        const cTxt = cs.getPropertyValue('--on-surface-var').trim() || '#A4B3C6';
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = cOut;
+        ctx.lineWidth = 1;
+        ctx.font = '11px monospace';
+        ctx.fillStyle = cTxt;
+
+        for (let s = 0; s <= 18; s += 6) {
+          const y = padT + plotH - (s / 18) * plotH;
+          ctx.beginPath();
+          ctx.moveTo(padL, y);
+          ctx.lineTo(w - padR, y);
+          ctx.stroke();
+          ctx.fillText(String(s), 4, y + 4);
+        }
+
+        const p = state.activeProgram;
+        if (!p || !p.blocks || p.blocks.length === 0) return;
+        const totalSec = calcSummary(p).totalSec || 1;
+        let xCur = 0;
+
+        p.blocks.forEach((b, i) => {
+          const x = padL + (xCur / totalSec) * plotW;
+          const bw = Math.max(2, (b.duration / totalSec) * plotW - 1.5);
+          const sh = Math.min(plotH, (b.speed / 18) * plotH);
+          const ih = Math.min(plotH, (b.incline / 12) * plotH);
+
+          ctx.save();
+          ctx.globalAlpha = i === state.currentBlockIdx ? 0.58 : 0.25;
+          ctx.fillStyle = cPrim;
+          ctx.fillRect(x, padT + plotH - sh, bw, sh);
+
+          if (b.incline > 0) {
+            ctx.globalAlpha = 0.36;
+            ctx.fillStyle = cTert;
+            ctx.fillRect(x, padT + plotH - ih, bw, ih);
+          }
+          ctx.restore();
+          xCur += b.duration;
+        });
+
+        let elapsed = state.blockElapsedSec;
+        for (let i = 0; i < state.currentBlockIdx; i++) elapsed += p.blocks[i].duration;
+        const px = padL + Math.min(1, elapsed / totalSec) * plotW;
+
+        ctx.strokeStyle = cTert;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(px, padT);
+        ctx.lineTo(px, padT + plotH);
+        ctx.stroke();
+
+        ctx.fillStyle = cTxt;
+        ctx.fillText('00:00', padL, h - 5);
+        ctx.fillText(fmtTime(totalSec), w - padR - 36, h - 5);
+      }
+
+      setInterval(() => {
+        if (!state.running) {
+          if (state.mode === 'simulator' && state.currentSpeed > 0) {
+            state.currentSpeed = Math.max(0, +(state.currentSpeed - 1.2).toFixed(1));
+            updateMetrics();
+          }
+          return;
+        }
+
+        state.elapsedSeconds += 1;
+
+        if (state.mode === 'simulator' || !state.ftmsDataChar) {
+          const ds = state.targetSpeed - state.currentSpeed;
+          state.currentSpeed = Math.abs(ds) <= 0.4 ? state.targetSpeed : +(state.currentSpeed + Math.sign(ds) * 0.4).toFixed(1);
+
+          const di = state.targetIncline - state.currentIncline;
+          state.currentIncline = Math.abs(di) <= 0.3 ? state.targetIncline : +(state.currentIncline + Math.sign(di) * 0.3).toFixed(1);
+
+          const dKm = state.currentSpeed / 3600;
+          state.distanceKm = +(state.distanceKm + dKm).toFixed(4);
+          if (state.currentIncline > 0) {
+            state.elevationGainM = +(state.elevationGainM + dKm * 1000 * (state.currentIncline / 100)).toFixed(1);
+          }
+
+          const vMin = (state.currentSpeed * 1000) / 60;
+          const gr = state.currentIncline / 100;
+          const vo2 = state.currentSpeed < 6.5 ? 3.5 + 0.1 * vMin + 1.8 * vMin * gr : 3.5 + 0.2 * vMin + 0.9 * vMin * gr;
+          state.calories = +(state.calories + ((vo2 * 75) / 200) / 60).toFixed(1);
+        }
+
+        const p = state.activeProgram;
+        if (p && p.blocks.length > 0) {
+          state.blockElapsedSec += 1;
+          const cur = p.blocks[state.currentBlockIdx];
+          const rem = cur.duration - state.blockElapsedSec;
+
+          if (rem === 5 && !state.warned5Sec) {
+            state.warned5Sec = true;
+            const nxt = p.blocks[state.currentBlockIdx + 1];
+            speakEs(nxt ? `En 5 segundos: ${nxt.name}, ${nxt.speed.toFixed(1)} kilómetros por hora.` : 'Últimos 5 segundos.');
+          }
+
+          if (state.blockElapsedSec >= cur.duration) {
+            if (state.currentBlockIdx + 1 < p.blocks.length) {
+              state.currentBlockIdx += 1;
+              state.blockElapsedSec = 0;
+              state.warned5Sec = false;
+              applyBlock(true);
+            } else {
+              state.running = false;
+              state.paused = false;
+              setSpeed(0);
+              setIncline(0);
+              speakEs('¡Entrenamiento completado!');
+              showToast('¡Entrenamiento completado!');
+            }
+          }
+        }
+
+        updateMetrics();
+        renderActiveBanner();
+        drawLiveCanvas();
+      }, 1000);
+
+      function updateMetrics() {
+        document.getElementById('mSpeed').textContent = state.currentSpeed.toFixed(1);
+        document.getElementById('mPace').textContent = speedToPace(state.currentSpeed);
+        document.getElementById('mIncline').textContent = state.currentIncline.toFixed(1);
+        document.getElementById('mElev').textContent = Math.round(state.elevationGainM);
+        document.getElementById('mTime').textContent = fmtTime(state.elapsedSeconds);
+        document.getElementById('mDist').textContent = state.distanceKm.toFixed(2);
+        document.getElementById('mCal').textContent = Math.round(state.calories);
+
+        const avgSpd = state.elapsedSeconds > 0 ? state.distanceKm / (state.elapsedSeconds / 3600) : 0;
+        document.getElementById('mAvgPace').textContent = speedToPace(avgSpd);
+        document.getElementById('mAvgSpeed').textContent = avgSpd.toFixed(1);
+      }
+
+      // =========================================================================
+      // PESTAÑA 2: BIBLIOTECA DE 16 PROGRAMAS + MIS PROGRAMAS
+      // =========================================================================
+      function saveProgramLocal(prog) {
+        const copy = JSON.parse(JSON.stringify(prog));
+        copy.id = `usr_${Date.now()}`;
+        copy.isCustom = true;
+        copy.category = copy.category || 'Mis Programas';
+        state.savedPrograms.unshift(copy);
+        safeSetStorage(KEYS.PROGRAMS, JSON.stringify(state.savedPrograms));
+        renderPrograms();
+        return copy;
+      }
+
+      function renderPrograms() {
+        const grid = document.getElementById('programsGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+
+        document.getElementById('savedCount').textContent = state.savedPrograms.length;
+
+        const all = [
+          ...state.savedPrograms.map(p => ({ ...p, isCustom: true })),
+          ...PRESET_PROGRAMS.map(p => ({ ...p, isCustom: false }))
+        ];
+
+        const q = state.searchQuery.trim().toLowerCase();
+        const filtered = all.filter(p => {
+          const okCat = state.catFilter === 'Todos'
+            ? true
+            : state.catFilter === 'Mis Programas'
+            ? p.isCustom
+            : p.category === state.catFilter;
+          if (!okCat) return false;
+          if (!q) return true;
+          return p.title.toLowerCase().includes(q) || (p.description && p.description.toLowerCase().includes(q));
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '<div class="card" style="grid-column:1/-1; text-align:center;">No hay programas en esta categoría. Crea uno nuevo en la pestaña <strong>Crear</strong>.</div>';
+          return;
+        }
+
+        filtered.forEach(p => {
+          const sum = calcSummary(p);
+          const bars = p.blocks.map(b => {
+            const w = Math.max(3, (b.duration / (sum.totalSec || 1)) * 100);
+            const h = Math.max(20, Math.min(100, (b.speed / 18) * 100));
+            return `<div class="mini-bar-item" style="width:${w}%; height:${h}%;"></div>`;
+          }).join('');
+
+          const card = document.createElement('article');
+          card.className = 'prog-card';
+          card.innerHTML = `
+            <div>
+              <div class="card-header-wrap">
+                <span class="cat-badge">${p.isCustom ? (p.badge || '★ Guardado') : p.category}</span>
+                ${p.isCustom ? `<button type="button" class="circle-icon-btn" style="width:36px; height:36px;" data-action="deleteProg" data-id="${p.id}" title="Borrar">✕</button>` : ''}
+              </div>
+              <h2 style="font-size:18px; font-weight:800; margin:8px 0 4px 0;">${p.title}</h2>
+              <p style="font-size:14px; color:var(--on-surface-var); margin:0;">${p.description || ''}</p>
+            </div>
+
+            <div class="stats-3 mono">
+              <div><div style="font-size:11px; color:var(--on-surface-var);">Duración</div><strong>${fmtTime(sum.totalSec)}</strong></div>
+              <div><div style="font-size:11px; color:var(--on-surface-var);">Distancia</div><strong>${sum.km.toFixed(2)} km</strong></div>
+              <div><div style="font-size:11px; color:var(--on-surface-var);">Ritmo Medio</div><strong>${sum.avgPace} /km</strong></div>
+            </div>
+
+            <div class="mini-bars">${bars}</div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" data-action="runProg" data-id="${p.id}">▶ Iniciar</button>
+              <button type="button" class="btn btn-tonal" data-action="dupProg" data-id="${p.id}">Duplicar y editar</button>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      function findProgramById(id) {
+        return state.savedPrograms.find(p => p.id === id) || PRESET_PROGRAMS.find(p => p.id === id);
+      }
+
+      // =========================================================================
+      // PESTAÑA 3A: IA GEMINI + DETECCIÓN DE MODELOS REALES DE LA CLAVE
+      // =========================================================================
+      function updateGemKeyBadge() {
+        const b = document.getElementById('gemKeyBadge');
+        if (state.geminiApiKey && state.geminiApiKey.trim().length > 10) {
+          b.textContent = 'Clave guardada ✓';
+          b.style.background = 'var(--tertiary-cont)';
+          b.style.color = 'var(--on-tertiary-cont)';
+        } else {
+          b.textContent = 'Falta clave';
+          b.style.background = 'var(--error-cont)';
+          b.style.color = 'var(--on-error-cont)';
+        }
+      }
+
+      function getSelectedGeminiModel() {
+        const sel = document.getElementById('gemModelSelect').value;
+        if (sel === 'custom') {
+          return document.getElementById('gemCustomModelInput').value.trim() || 'gemini-4-hydrogen';
+        }
+        return sel || 'gemini-4-hydrogen';
+      }
+
+      async function detectModelsFromKey() {
+        const key = document.getElementById('gemApiKeyInput').value.trim();
+        if (!key) {
+          showToast('Introduce primero tu API Key de Google AI Studio');
+          return;
+        }
+        state.geminiApiKey = key;
+        safeSetStorage(KEYS.GEM_KEY, key);
+        updateGemKeyBadge();
+
+        const btn = document.getElementById('btnDetectModels');
+        btn.disabled = true;
+        btn.textContent = 'Detectando modelos...';
+
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+          const data = await res.json();
+          if (!res.ok) {
+            throw new Error(data.error?.message || `Error HTTP ${res.status}`);
+          }
+
+          const models = (data.models || [])
+            .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+            .map(m => m.name.replace(/^models\//, ''))
+            .filter(name => name.includes('gemini'));
+
+          if (models.length === 0) {
+            throw new Error('No se encontraron modelos generateContent en esta clave');
+          }
+
+          const select = document.getElementById('gemModelSelect');
+          select.innerHTML = '';
+          models.forEach(m => {
+            const opt = document.createElement('option');
+            opt.value = m;
+            opt.textContent = m;
+            select.appendChild(opt);
+          });
+          const customOpt = document.createElement('option');
+          customOpt.value = 'custom';
+          customOpt.textContent = 'ID de modelo personalizado...';
+          select.appendChild(customOpt);
+
+          state.geminiModel = models[0];
+          select.value = models[0];
+          safeSetStorage(KEYS.GEM_MODEL, models[0]);
+          document.getElementById('gemCustomModelInput').style.display = 'none';
+          showToast(`✓ ${models.length} modelos detectados: ${models[0]}`);
+        } catch (err) {
+          showToast(`Error al detectar modelos: ${err.message}`);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '🔄 Detectar modelos de mi clave';
+        }
+      }
+
+      async function callGeminiSingle(key, model, promptText, isPing) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+
+        if (isPing) {
+          const r = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'Responde OK' }] }] })
+          });
+          const d = await r.json().catch(() => ({}));
+          if (!r.ok) {
+            const e = new Error(d.error?.message || `Error HTTP ${r.status}`);
+            e.status = r.status;
+            throw e;
+          }
+          return true;
+        }
+
+        const sysPrompt = 'Eres un entrenador profesional de running en cinta. Diseña un entrenamiento estructurado para la cinta ProForm 705 CST (velocidad entre 1.0 y 18.0 km/h, inclinación entre 0.0 y 12.0%). Incluye siempre calentamiento inicial y enfriamiento final. Devuelve JSON válido según el esquema.';
+
+        const r = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: sysPrompt }] },
+            contents: [{ role: 'user', parts: [{ text: promptText }] }],
+            generationConfig: {
+              responseMimeType: 'application/json',
+              responseSchema: {
+                type: 'OBJECT',
+                properties: {
+                  title: { type: 'STRING' },
+                  description: { type: 'STRING' },
+                  blocks: {
+                    type: 'ARRAY',
+                    items: {
+                      type: 'OBJECT',
+                      properties: {
+                        name: { type: 'STRING' },
+                        minutes: { type: 'NUMBER' },
+                        speed: { type: 'NUMBER' },
+                        incline: { type: 'NUMBER' }
+                      },
+                      required: ['name', 'minutes', 'speed', 'incline']
+                    }
+                  }
+                },
+                required: ['title', 'description', 'blocks']
+              }
+            }
+          })
+        });
+
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) {
+          const e = new Error(d.error?.message || `Error HTTP ${r.status}`);
+          e.status = r.status;
+          throw e;
+        }
+
+        const txt = d?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!txt) throw new Error('Respuesta vacía de Gemini');
+        const parsed = JSON.parse(txt);
+
+        const blocks = (parsed.blocks || []).map((b, idx) => ({
+          name: String(b.name || `Bloque ${idx + 1}`),
+          duration: Math.max(15, Math.round((Number(b.minutes) || 1) * 60)),
+          speed: Math.max(1.0, Math.min(18.0, Math.round((Number(b.speed) || 7.0) * 10) / 10)),
+          incline: Math.max(0.0, Math.min(12.0, Math.round((Number(b.incline) || 0) * 2) / 2))
+        }));
+
+        if (blocks.length === 0) throw new Error('No se generaron bloques válidos');
+
+        return {
+          title: String(parsed.title || 'Entrenamiento IA Gemini'),
+          category: 'Mis Programas',
+          badge: `✨ ${model}`,
+          description: String(parsed.description || 'Rutina generada con Google Gemini.'),
+          blocks
+        };
+      }
+
+      async function runGeminiWithFallback(promptText, isPing) {
+        const key = document.getElementById('gemApiKeyInput').value.trim();
+        if (!key) throw new Error('Introduce primero tu API Key de Google AI Studio');
+        state.geminiApiKey = key;
+        safeSetStorage(KEYS.GEM_KEY, key);
+        updateGemKeyBadge();
+
+        const chosen = getSelectedGeminiModel();
+        const fallbacks = [chosen, 'gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.5-flash-lite']
+          .filter((v, i, arr) => arr.indexOf(v) === i);
+
+        let lastErr = null;
+        for (let i = 0; i < fallbacks.length; i++) {
+          const m = fallbacks[i];
+          try {
+            const res = await callGeminiSingle(key, m, promptText, isPing);
+            state.geminiModel = m;
+            safeSetStorage(KEYS.GEM_MODEL, m);
+            return { res, usedModel: m };
+          } catch (err) {
+            lastErr = err;
+            if (![400, 404, 429].includes(err.status) || i === fallbacks.length - 1) {
+              throw err;
+            }
+          }
+        }
+        throw lastErr;
+      }
+
+      function renderGeminiPreview() {
+        const p = state.geminiResult;
+        if (!p) return;
+        const sum = calcSummary(p);
+        document.getElementById('gemResTitle').textContent = p.title;
+        document.getElementById('gemResDesc').textContent = p.description;
+        document.getElementById('gemResStats').style.display = 'grid';
+        document.getElementById('gemResTime').textContent = fmtTime(sum.totalSec);
+        document.getElementById('gemResDist').textContent = `${sum.km.toFixed(2)} km`;
+        document.getElementById('gemResPace').textContent = `${sum.avgPace} /km`;
+
+        const box = document.getElementById('gemResBlocks');
+        box.innerHTML = '';
+        p.blocks.forEach((b, i) => {
+          const row = document.createElement('div');
+          row.className = 'phase-row';
+          row.innerHTML = `
+            <div style="min-width:0;">
+              <strong>${i + 1}. ${b.name}</strong>
+              <div class="mono" style="font-size:13px; color:var(--on-surface-var);">${fmtTime(b.duration)} · ${b.speed.toFixed(1)} km/h (${speedToPace(b.speed)} /km)</div>
+            </div>
+            <span class="cat-badge mono" style="flex-shrink:0;">${b.incline.toFixed(1)}%</span>
+          `;
+          box.appendChild(row);
+        });
+
+        document.getElementById('gemResActions').style.display = 'flex';
+      }
+
+      // =========================================================================
+      // PESTAÑA 3B: GENERADOR AUTOMÁTICO POR RITMO MEDIO
+      // =========================================================================
+      function buildAutoPaceProgram() {
+        const paceSec = state.autoPaceSec;
+        const totalSec = state.autoMins * 60;
+        const baseInc = state.autoBaseInc;
+        const targetSpd = 3600 / paceSec;
+        const targetKm = targetSpd * (totalSec / 3600);
+
+        let warmSec = Math.min(300, Math.max(120, Math.round((totalSec * 0.15) / 60) * 60));
+        let coolSec = Math.min(300, Math.max(120, Math.round((totalSec * 0.12) / 60) * 60));
+        if (warmSec + coolSec >= totalSec - 180) {
+          warmSec = 120;
+          coolSec = 120;
+        }
+        const mainSec = totalSec - warmSec - coolSec;
+
+        let warmSpd = Math.max(3.5, Math.min(18.0, Math.round(targetSpd * 0.74 * 10) / 10));
+        let coolSpd = Math.max(3.2, Math.min(18.0, Math.round(targetSpd * 0.68 * 10) / 10));
+        const remKm = targetKm - warmSpd * (warmSec / 3600) - coolSpd * (coolSec / 3600);
+        let mainSpd = Math.max(1.5, Math.min(18.0, Math.round(((remKm * 3600) / mainSec) * 10) / 10));
+
+        const warmInc = Math.max(0, Math.round(baseInc * 0.5 * 2) / 2);
+        const blocks = [{ name: 'Calentamiento Progresivo', duration: warmSec, speed: warmSpd, incline: warmInc }];
+
+        if (state.autoStyle === 'steady') {
+          blocks.push({ name: 'Bloque Principal Continuo', duration: mainSec, speed: mainSpd, incline: baseInc });
+        } else if (state.autoStyle === 'progressive') {
+          const t1 = Math.floor(mainSec / 3);
+          const t2 = Math.floor(mainSec / 3);
+          const t3 = mainSec - t1 - t2;
+          const s1 = Math.max(1.5, Math.min(18.0, Math.round((mainSpd - 0.6) * 10) / 10));
+          const s2 = mainSpd;
+          const s3 = Math.max(1.5, Math.min(18.0, Math.round(((mainSpd * mainSec - s1 * t1 - s2 * t2) / t3) * 10) / 10));
+          blocks.push({ name: 'Progresivo Tramo 1', duration: t1, speed: s1, incline: baseInc });
+          blocks.push({ name: 'Progresivo Tramo 2', duration: t2, speed: s2, incline: baseInc });
+          blocks.push({ name: 'Cierre Fuerte Tramo 3', duration: t3, speed: s3, incline: baseInc });
+        } else {
+          const pairs = Math.max(2, Math.floor(mainSec / 180));
+          const pairDur = Math.floor(mainSec / pairs);
+          const fDur = Math.floor(pairDur / 2);
+          const sDur = pairDur - fDur;
+          const rem = mainSec - pairDur * pairs;
+          const fSpd = Math.min(18.0, Math.round((mainSpd + 1.2) * 10) / 10);
+          const sSpd = Math.max(1.5, Math.round(((mainSpd * pairDur - fSpd * fDur) / sDur) * 10) / 10);
+          for (let i = 1; i <= pairs; i++) {
+            blocks.push({ name: `Cambio Ritmo #${i}`, duration: fDur, speed: fSpd, incline: baseInc });
+            blocks.push({ name: `Recuperación #${i}`, duration: sDur + (i === pairs ? rem : 0), speed: sSpd, incline: baseInc });
+          }
+        }
+
+        blocks.push({ name: 'Enfriamiento Final', duration: coolSec, speed: coolSpd, incline: 0.0 });
+
+        const names = { steady: 'Continuo', progressive: 'Progresivo', fartlek: 'Fartlek' };
+        const pStr = fmtPaceFromSec(paceSec);
+
+        state.autoResult = {
+          title: `${names[state.autoStyle]} ${state.autoMins}' a ${pStr} /km`,
+          category: 'Mis Programas',
+          badge: '⏱️ Por Ritmo',
+          description: `Calculado automáticamente para ritmo medio de ${pStr} min/km en ${state.autoMins} minutos.`,
+          blocks
+        };
+
+        document.getElementById('paceReadout').textContent = pStr;
+        document.getElementById('paceSpeedSub').textContent = `min/km · ${targetSpd.toFixed(1)} km/h`;
+        document.getElementById('autoMinsLabel').textContent = `${state.autoMins} min`;
+        document.getElementById('autoIncLabel').textContent = `${baseInc.toFixed(1)}%`;
+
+        const sum = calcSummary(state.autoResult);
+        document.getElementById('autoTitle').textContent = state.autoResult.title;
+        document.getElementById('autoBadge').textContent = `${sum.km.toFixed(2)} km · ${sum.avgPace} /km`;
+
+        const list = document.getElementById('autoBlocksPreview');
+        list.innerHTML = '';
+        blocks.forEach((b, i) => {
+          const row = document.createElement('div');
+          row.className = 'phase-row';
+          row.innerHTML = `
+            <div style="min-width:0;">
+              <strong>${i + 1}. ${b.name}</strong>
+              <div class="mono" style="font-size:13px; color:var(--on-surface-var);">${fmtTime(b.duration)} · ${b.speed.toFixed(1)} km/h (${speedToPace(b.speed)} /km)</div>
+            </div>
+            <span class="cat-badge mono" style="flex-shrink:0;">${b.incline.toFixed(1)}%</span>
+          `;
+          list.appendChild(row);
+        });
+      }
+
+      // =========================================================================
+      // PESTAÑA 3C: EDITOR MANUAL ILIMITADO
+      // =========================================================================
+      function renderManualEditor() {
+        const box = document.getElementById('edBlocksContainer');
+        if (!box) return;
+        box.innerHTML = '';
+
+        const sum = calcSummary({ blocks: state.editorBlocks });
+        document.getElementById('edSumTime').textContent = fmtTime(sum.totalSec);
+        document.getElementById('edSumDist').textContent = `${sum.km.toFixed(2)} km`;
+        document.getElementById('edSumPace').textContent = `${sum.avgPace} /km`;
+
+        state.editorBlocks.forEach((b, idx) => {
+          const mins = Math.floor(b.duration / 60);
+          const secs = b.duration % 60;
+          const item = document.createElement('div');
+          item.className = 'editor-item';
+          item.innerHTML = `
+            <div class="card-header-wrap">
+              <div style="display:flex; align-items:center; gap:8px; flex:1 1 180px; min-width:0;">
+                <span class="brand-chip">${idx + 1}</span>
+                <input type="text" class="input-m3" style="min-height:44px; padding:10px 12px;" value="${b.name}" data-ed-name="${idx}" />
+              </div>
+              <div style="display:flex; gap:4px; flex-shrink:0;">
+                <button type="button" class="circle-icon-btn" style="width:36px; height:36px;" data-action="edMoveUp" data-idx="${idx}" title="Subir">↑</button>
+                <button type="button" class="circle-icon-btn" style="width:36px; height:36px;" data-action="edMoveDown" data-idx="${idx}" title="Bajar">↓</button>
+                <button type="button" class="circle-icon-btn" style="width:36px; height:36px;" data-action="edDup" data-idx="${idx}" title="Duplicar">⧉</button>
+                <button type="button" class="circle-icon-btn" style="width:36px; height:36px;" data-action="edDel" data-idx="${idx}" title="Borrar">✕</button>
+              </div>
+            </div>
+
+            <div class="editor-grid-4">
+              <div class="stepper-card">
+                <span style="font-size:11px; font-weight:700; color:var(--on-surface-var);">Duración</span>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
+                  <button type="button" class="round-btn" data-action="edDur" data-idx="${idx}" data-val="-30">-30s</button>
+                  <strong class="mono" style="font-size:15px;">${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}</strong>
+                  <button type="button" class="round-btn" data-action="edDur" data-idx="${idx}" data-val="30">+30s</button>
+                </div>
+              </div>
+
+              <div class="stepper-card">
+                <span style="font-size:11px; font-weight:700; color:var(--on-surface-var);">Velocidad</span>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
+                  <button type="button" class="round-btn" data-action="edSpd" data-idx="${idx}" data-val="-0.2">-</button>
+                  <strong class="mono" style="font-size:15px;">${b.speed.toFixed(1)}</strong>
+                  <button type="button" class="round-btn" data-action="edSpd" data-idx="${idx}" data-val="0.2">+</button>
+                </div>
+              </div>
+
+              <div class="stepper-card">
+                <span style="font-size:11px; font-weight:700; color:var(--on-surface-var);">Ritmo</span>
+                <div style="display:flex; justify-content:center; align-items:center; min-height:40px;">
+                  <strong class="mono" style="font-size:15px; color:var(--primary);">${speedToPace(b.speed)} /km</strong>
+                </div>
+              </div>
+
+              <div class="stepper-card">
+                <span style="font-size:11px; font-weight:700; color:var(--on-surface-var);">Inclinación</span>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
+                  <button type="button" class="round-btn" data-action="edInc" data-idx="${idx}" data-val="-0.5">-</button>
+                  <strong class="mono" style="font-size:15px;">${b.incline.toFixed(1)}%</strong>
+                  <button type="button" class="round-btn" data-action="edInc" data-idx="${idx}" data-val="0.5">+</button>
+                </div>
+              </div>
+            </div>
+          `;
+          box.appendChild(item);
+        });
+      }
+
+      // =========================================================================
+      // DELEGACIÓN GLOBAL DE EVENTOS (CERO BLOQUEOS DE MENÚS NI BOTONES)
+      // =========================================================================
+      document.addEventListener('click', async (ev) => {
+        try {
+          if (ev.target.classList && ev.target.classList.contains('modal-backdrop')) {
+            ev.target.classList.remove('open');
+            return;
+          }
+
+          const openModalBtn = ev.target.closest('[data-modal]');
+          if (openModalBtn) {
+            vibrateSafe(12);
+            openModal(openModalBtn.dataset.modal);
+            return;
+          }
+
+          const closeModalBtn = ev.target.closest('[data-close-modal]');
+          if (closeModalBtn) {
+            vibrateSafe(12);
+            closeModal(closeModalBtn.dataset.closeModal);
+            return;
+          }
+
+          const tabBtn = ev.target.closest('[data-tab]');
+          if (tabBtn) {
+            vibrateSafe(12);
+            switchTab(tabBtn.dataset.tab);
+            return;
+          }
+
+          const subtabBtn = ev.target.closest('[data-subtab]');
+          if (subtabBtn) {
+            vibrateSafe(12);
+            switchSubtab(subtabBtn.dataset.subtab);
+            return;
+          }
+
+          const actEl = ev.target.closest('[data-action]');
+          if (!actEl) return;
+
+          const action = actEl.dataset.action;
+          vibrateSafe(12);
+
+          if (action === 'toggleVoice') {
+            state.voiceEnabled = !state.voiceEnabled;
+            document.getElementById('btnVoice').classList.toggle('active', state.voiceEnabled);
+            if (state.voiceEnabled) speakEs('Guía por voz activada.');
+            showToast(state.voiceEnabled ? 'Voz activada' : 'Voz silenciada');
+          } else if (action === 'selectBleMode') {
+            state.mode = actEl.dataset.mode;
+            state.connected = state.mode === 'simulator';
+            document.querySelectorAll('.ble-mode-card').forEach(c => c.classList.toggle('selected', c === actEl));
+            updateConnUI();
+          } else if (action === 'executeBle') {
+            await handleBleConnect();
+          } else if (action === 'setPalette') {
+            document.body.dataset.palette = actEl.dataset.pal;
+            safeSetStorage(KEYS.UI, JSON.stringify({ palette: document.body.dataset.palette, theme: document.body.dataset.theme }));
+            drawLiveCanvas();
+          } else if (action === 'setTheme') {
+            document.body.dataset.theme = actEl.dataset.theme;
+            safeSetStorage(KEYS.UI, JSON.stringify({ palette: document.body.dataset.palette, theme: document.body.dataset.theme }));
+            drawLiveCanvas();
+          } else if (action === 'startPause') {
+            if (state.running) {
+              state.running = false;
+              state.paused = true;
+              speakEs('Pausa.');
+            } else {
+              const first = !state.running && !state.paused;
+              state.running = true;
+              state.paused = false;
+              if (first) await applyBlock(true);
+              else speakEs('Continuamos.');
+            }
+            renderActiveBanner();
+          } else if (action === 'nextBlock') {
+            const p = state.activeProgram;
+            if (p && state.currentBlockIdx + 1 < p.blocks.length) {
+              state.currentBlockIdx += 1;
+              state.blockElapsedSec = 0;
+              state.warned5Sec = false;
+              if (state.running) await applyBlock(true);
+              else {
+                state.targetSpeed = p.blocks[state.currentBlockIdx].speed;
+                state.targetIncline = p.blocks[state.currentBlockIdx].incline;
+                document.getElementById('mTargetSpeed').textContent = state.targetSpeed.toFixed(1);
+              }
+              renderActiveBanner();
+              drawLiveCanvas();
+            } else {
+              showToast('Ya estás en el último tramo');
+            }
+          } else if (action === 'stopSession') {
+            state.running = false;
+            state.paused = false;
+            await setSpeed(0);
+            await setIncline(0);
+            renderActiveBanner();
+            showToast(`Sesión detenida · ${state.distanceKm.toFixed(2)} km`);
+          } else if (action === 'emergencyStop') {
+            vibrateSafe(50);
+            state.running = false;
+            state.paused = false;
+            await setSpeed(0);
+            await setIncline(0);
+            state.currentSpeed = 0;
+            state.currentIncline = 0;
+            updateMetrics();
+            renderActiveBanner();
+            speakEs('Parada de emergencia.');
+            showToast('PARADA DE EMERGENCIA (0 km/h · 0%)');
+          } else if (action === 'speedDelta') {
+            await setSpeed(state.targetSpeed + parseFloat(actEl.dataset.val));
+          } else if (action === 'inclineDelta') {
+            await setIncline(state.targetIncline + parseFloat(actEl.dataset.val));
+          } else if (action === 'filterCat') {
+            state.catFilter = actEl.dataset.cat;
+            document.querySelectorAll('#catChips .chip').forEach(c => c.classList.toggle('active', c === actEl));
+            renderPrograms();
+          } else if (action === 'runProg') {
+            const p = findProgramById(actEl.dataset.id);
+            if (p) {
+              loadProgram(p, true);
+              switchTab('train');
+              showToast(`Iniciando: ${p.title}`);
+            }
+          } else if (action === 'dupProg') {
+            const p = findProgramById(actEl.dataset.id);
+            if (p) {
+              document.getElementById('edProgName').value = `${p.title} (Copia)`;
+              state.editorBlocks = JSON.parse(JSON.stringify(p.blocks));
+              renderManualEditor();
+              switchTab('creator');
+              switchSubtab('manual');
+            }
+          } else if (action === 'deleteProg') {
+            state.savedPrograms = state.savedPrograms.filter(p => p.id !== actEl.dataset.id);
+            safeSetStorage(KEYS.PROGRAMS, JSON.stringify(state.savedPrograms));
+            renderPrograms();
+            showToast('Programa eliminado');
+          } else if (action === 'toggleKeyEye') {
+            const inp = document.getElementById('gemApiKeyInput');
+            inp.type = inp.type === 'password' ? 'text' : 'password';
+          } else if (action === 'saveGeminiKey') {
+            state.geminiApiKey = document.getElementById('gemApiKeyInput').value.trim();
+            safeSetStorage(KEYS.GEM_KEY, state.geminiApiKey);
+            updateGemKeyBadge();
+            showToast(state.geminiApiKey ? 'API Key guardada localmente' : 'API Key eliminada');
+          } else if (action === 'testGeminiKey') {
+            const btn = document.getElementById('btnTestGem');
+            btn.disabled = true;
+            try {
+              const out = await runGeminiWithFallback('', true);
+              showToast(`✓ Conexión correcta con ${out.usedModel}`);
+            } catch (e) {
+              showToast(`Error: ${e.message}`);
+            } finally {
+              btn.disabled = false;
+            }
+          } else if (action === 'detectGeminiModels') {
+            await detectModelsFromKey();
+          } else if (action === 'fillGemPrompt') {
+            document.getElementById('gemPromptInput').value = actEl.dataset.prompt;
+          } else if (action === 'generateGemini') {
+            const prompt = document.getElementById('gemPromptInput').value.trim();
+            if (!prompt) {
+              showToast('Escribe una descripción para el entrenamiento');
+              return;
+            }
+            const btn = document.getElementById('btnGenGem');
+            btn.disabled = true;
+            btn.textContent = 'Generando con IA...';
+            try {
+              const out = await runGeminiWithFallback(prompt, false);
+              state.geminiResult = out.res;
+              renderGeminiPreview();
+              showToast(`✨ Generado con ${out.usedModel}`);
+            } catch (e) {
+              showToast(`Error Gemini: ${e.message}`);
+            } finally {
+              btn.disabled = false;
+              btn.textContent = '✨ Generar programa con IA';
+            }
+          } else if (action === 'gemRunNow') {
+            if (state.geminiResult) {
+              loadProgram(state.geminiResult, true);
+              switchTab('train');
+            }
+          } else if (action === 'gemSave') {
+            if (state.geminiResult) {
+              saveProgramLocal(state.geminiResult);
+              showToast('Guardado en Mis Programas');
+            }
+          } else if (action === 'gemEdit') {
+            if (state.geminiResult) {
+              document.getElementById('edProgName').value = state.geminiResult.title;
+              state.editorBlocks = JSON.parse(JSON.stringify(state.geminiResult.blocks));
+              renderManualEditor();
+              switchSubtab('manual');
+            }
+          } else if (action === 'paceDelta') {
+            state.autoPaceSec = Math.max(180, Math.min(720, state.autoPaceSec + parseInt(actEl.dataset.val, 10)));
+            buildAutoPaceProgram();
+          } else if (action === 'autoTimeDelta') {
+            state.autoMins = Math.max(10, Math.min(180, state.autoMins + parseInt(actEl.dataset.val, 10)));
+            buildAutoPaceProgram();
+          } else if (action === 'autoIncDelta') {
+            state.autoBaseInc = Math.max(0.0, Math.min(12.0, Math.round((state.autoBaseInc + parseFloat(actEl.dataset.val)) * 2) / 2));
+            buildAutoPaceProgram();
+          } else if (action === 'autoStyle') {
+            state.autoStyle = actEl.dataset.style;
+            document.querySelectorAll('#autoStyleRow .chip').forEach(c => c.classList.toggle('active', c === actEl));
+            buildAutoPaceProgram();
+          } else if (action === 'autoRunNow') {
+            if (state.autoResult) {
+              loadProgram(state.autoResult, true);
+              switchTab('train');
+            }
+          } else if (action === 'autoSave') {
+            if (state.autoResult) {
+              saveProgramLocal(state.autoResult);
+              showToast('Guardado en Mis Programas');
+            }
+          } else if (action === 'edReset') {
+            document.getElementById('edProgName').value = 'Nuevo Entrenamiento';
+            state.editorBlocks = [
+              { name: 'Calentamiento', duration: 300, speed: 6.5, incline: 1.0 },
+              { name: 'Bloque Principal', duration: 600, speed: 10.0, incline: 1.0 },
+              { name: 'Enfriamiento', duration: 300, speed: 5.0, incline: 0.0 }
+            ];
+            renderManualEditor();
+          } else if (action === 'edQuickAdd') {
+            const templates = {
+              warmup: { name: 'Calentamiento', duration: 300, speed: 6.5, incline: 1.0 },
+              sprint: { name: 'Serie Rápida', duration: 60, speed: 13.0, incline: 1.0 },
+              recovery: { name: 'Recuperación', duration: 120, speed: 6.5, incline: 0.5 },
+              hill: { name: 'Subida en Cuesta', duration: 180, speed: 7.5, incline: 6.0 },
+              cooldown: { name: 'Enfriamiento', duration: 300, speed: 5.0, incline: 0.0 }
+            };
+            const tpl = templates[actEl.dataset.kind] || templates.warmup;
+            state.editorBlocks.push({ ...tpl });
+            renderManualEditor();
+          } else if (action === 'edDur') {
+            const i = parseInt(actEl.dataset.idx, 10);
+            state.editorBlocks[i].duration = Math.max(15, state.editorBlocks[i].duration + parseInt(actEl.dataset.val, 10));
+            renderManualEditor();
+          } else if (action === 'edSpd') {
+            const i = parseInt(actEl.dataset.idx, 10);
+            state.editorBlocks[i].speed = Math.max(1.0, Math.min(18.0, Math.round((state.editorBlocks[i].speed + parseFloat(actEl.dataset.val)) * 10) / 10));
+            renderManualEditor();
+          } else if (action === 'edInc') {
+            const i = parseInt(actEl.dataset.idx, 10);
+            state.editorBlocks[i].incline = Math.max(0.0, Math.min(12.0, Math.round((state.editorBlocks[i].incline + parseFloat(actEl.dataset.val)) * 2) / 2));
+            renderManualEditor();
+          } else if (action === 'edMoveUp') {
+            const i = parseInt(actEl.dataset.idx, 10);
+            if (i > 0) {
+              [state.editorBlocks[i - 1], state.editorBlocks[i]] = [state.editorBlocks[i], state.editorBlocks[i - 1]];
+              renderManualEditor();
+            }
+          } else if (action === 'edMoveDown') {
+            const i = parseInt(actEl.dataset.idx, 10);
+            if (i < state.editorBlocks.length - 1) {
+              [state.editorBlocks[i + 1], state.editorBlocks[i]] = [state.editorBlocks[i], state.editorBlocks[i + 1]];
+              renderManualEditor();
+            }
+          } else if (action === 'edDup') {
+            const i = parseInt(actEl.dataset.idx, 10);
+            state.editorBlocks.splice(i + 1, 0, { ...state.editorBlocks[i] });
+            renderManualEditor();
+          } else if (action === 'edDel') {
+            const i = parseInt(actEl.dataset.idx, 10);
+            if (state.editorBlocks.length > 1) {
+              state.editorBlocks.splice(i, 1);
+              renderManualEditor();
+            } else {
+              showToast('Debe quedar al menos 1 intervalo');
+            }
+          } else if (action === 'edSaveOnly') {
+            const prog = {
+              title: document.getElementById('edProgName').value.trim() || 'Mi Programa',
+              category: document.getElementById('edProgCat').value || 'Mis Programas',
+              badge: '🛠️ Manual',
+              description: 'Creado en el editor manual de ProRun 705.',
+              blocks: state.editorBlocks
+            };
+            saveProgramLocal(prog);
+            showToast('Guardado en Mis Programas');
+          } else if (action === 'edSaveAndRun') {
+            const prog = {
+              title: document.getElementById('edProgName').value.trim() || 'Mi Programa',
+              category: document.getElementById('edProgCat').value || 'Mis Programas',
+              badge: '🛠️ Manual',
+              description: 'Creado en el editor manual de ProRun 705.',
+              blocks: state.editorBlocks
+            };
+            const saved = saveProgramLocal(prog);
+            loadProgram(saved, true);
+            switchTab('train');
+          }
+        } catch (err) {
+          console.error('Error controlado en evento:', err);
+        }
+      });
+
+      // Listeners de inputs y selects
+      document.addEventListener('input', (ev) => {
+        try {
+          if (ev.target.id === 'searchProgInput') {
+            state.searchQuery = ev.target.value;
+            renderPrograms();
+          } else if (ev.target.dataset && ev.target.dataset.edName !== undefined) {
+            const idx = parseInt(ev.target.dataset.edName, 10);
+            if (state.editorBlocks[idx]) state.editorBlocks[idx].name = ev.target.value;
+          }
+        } catch (e) {}
+      });
+
+      document.addEventListener('change', (ev) => {
+        try {
+          if (ev.target.id === 'gemModelSelect') {
+            const isCustom = ev.target.value === 'custom';
+            document.getElementById('gemCustomModelInput').style.display = isCustom ? 'block' : 'none';
+            if (!isCustom) {
+              state.geminiModel = ev.target.value;
+              safeSetStorage(KEYS.GEM_MODEL, ev.target.value);
+            }
+          }
+        } catch (e) {}
+      });
+
+      // =========================================================================
+      // INICIALIZACIÓN SEGURA AL CARGAR
+      // =========================================================================
+      function bootstrap() {
+        try {
+          const rawProgs = safeGetStorage(KEYS.PROGRAMS, '[]');
+          const parsedProgs = JSON.parse(rawProgs);
+          if (Array.isArray(parsedProgs)) state.savedPrograms = parsedProgs;
+        } catch (e) {}
+
+        try {
+          const ui = JSON.parse(safeGetStorage(KEYS.UI, 'null'));
+          if (ui && ui.palette) document.body.dataset.palette = ui.palette;
+          if (ui && ui.theme) document.body.dataset.theme = ui.theme;
+        } catch (e) {}
+
+        state.geminiApiKey = safeGetStorage(KEYS.GEM_KEY, '');
+        document.getElementById('gemApiKeyInput').value = state.geminiApiKey;
+        updateGemKeyBadge();
+
+        // Poblar botones rápidos de velocidad e inclinación
+        const spGrid = document.getElementById('speedPresets');
+        [4, 6, 8, 10, 12, 14].forEach(s => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'preset-pill';
+          b.dataset.val = String(s);
+          b.textContent = String(s);
+          b.addEventListener('click', () => { vibrateSafe(12); setSpeed(s); });
+          spGrid.appendChild(b);
+        });
+
+        const inGrid = document.getElementById('inclinePresets');
+        [0, 2, 5, 8, 12].forEach(inc => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'preset-pill';
+          b.dataset.val = String(inc);
+          b.textContent = `${inc}%`;
+          b.addEventListener('click', () => { vibrateSafe(12); setIncline(inc); });
+          inGrid.appendChild(b);
+        });
+
+        updateConnUI();
+        renderActiveBanner();
+        renderPrograms();
+        buildAutoPaceProgram();
+        renderManualEditor();
+        drawLiveCanvas();
+        window.addEventListener('resize', drawLiveCanvas);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootstrap);
+      } else {
+        bootstrap();
+      }
+    })();
+  </script>
+</body>
+</html>
