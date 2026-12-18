@@ -1,0 +1,12 @@
+{
+  "appId": "com.prorun.treadmill705",
+  "appName": "ProRun 705",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0E141B"
+  }
+}

@@ -9,6 +9,10 @@
   <meta property="og:title" content="ProRun 705 — Control Libre &amp; Entrenamientos" />
   <meta property="og:description" content="Control Web Bluetooth directo, programas de entrenamiento y telemetría en tiempo real para cinta ProForm 705 CST." />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="./icon-512.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1237,6 +1241,7 @@
       <header class="top-bar">
         <div class="top-bar-inner">
           <div class="brand-title">
+            <img src="./icon-192.png" alt="ProRun 705" referrerpolicy="no-referrer" style="width:28px;height:28px;border-radius:8px;flex-shrink:0;" />
             <span>ProRun</span>
             <span class="brand-chip">705 CST</span>
           </div>
@@ -2422,8 +2427,30 @@
       }
 
       // =========================================================================
-      // DRIVER WEB BLUETOOTH PROFORM 705 CST (SERIALIZADO + HANDSHAKE + POLLING)
+      // DRIVER BLUETOOTH PROFORM 705 CST (WEB BLE + PUENTE NATIVO ANDROID)
       // =========================================================================
+      function getNativeBle() {
+        try {
+          if (window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) {
+            return (window.Capacitor.Plugins && window.Capacitor.Plugins.ProFormBle) || null;
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      function bytesToHexCompact(arr) {
+        return Array.from(arr, b => (b & 0xff).toString(16).padStart(2, '0')).join('');
+      }
+
+      function hexToUint8(hex) {
+        const clean = String(hex || '').replace(/\s+/g, '');
+        const out = new Uint8Array(Math.floor(clean.length / 2));
+        for (let i = 0; i < out.length; i++) {
+          out[i] = parseInt(clean.substr(i * 2, 2), 16) || 0;
+        }
+        return out;
+      }
+
       function stopProformProtocol() {
         pf.aborted = true;
         if (pf.pollTimer) {
@@ -2434,12 +2461,20 @@
           pf.notifyResolver(false);
           pf.notifyResolver = null;
         }
-        if (state.proformNotifyChar && pf.notifyHandler) {
+        if (pf.nativeNotifyListener && typeof pf.nativeNotifyListener.remove === 'function') {
+          try { pf.nativeNotifyListener.remove(); } catch (e) {}
+        }
+        if (pf.nativeDisconnectListener && typeof pf.nativeDisconnectListener.remove === 'function') {
+          try { pf.nativeDisconnectListener.remove(); } catch (e) {}
+        }
+        pf.nativeNotifyListener = null;
+        pf.nativeDisconnectListener = null;
+        if (state.proformNotifyChar && pf.notifyHandler && typeof state.proformNotifyChar.removeEventListener === 'function') {
           try {
             state.proformNotifyChar.removeEventListener('characteristicvaluechanged', pf.notifyHandler);
           } catch (e) {}
         }
-        if (state.bleDevice && pf.disconnectHandler) {
+        if (state.bleDevice && pf.disconnectHandler && typeof state.bleDevice.removeEventListener === 'function') {
           try {
             state.bleDevice.removeEventListener('gattserverdisconnected', pf.disconnectHandler);
           } catch (e) {}
@@ -2457,6 +2492,7 @@
         pf.reqPause = -1;
         pf.cachedSpeedRequest = -1;
         pf.cachedInclineRequest = -100;
+        pf.lastNotifTs = 0;
         state.proformWriteChar = null;
         state.proformNotifyChar = null;
       }
@@ -2494,7 +2530,11 @@
         }
 
         try {
-          if (typeof state.proformWriteChar.writeValueWithResponse === 'function') {
+          if (state.proformWriteChar.__isNative) {
+            const nativeBle = getNativeBle();
+            if (!nativeBle) throw new Error('Plugin nativo BLE no disponible');
+            await nativeBle.writeBytes({ hex: bytesToHexCompact(u8) });
+          } else if (typeof state.proformWriteChar.writeValueWithResponse === 'function') {
             await state.proformWriteChar.writeValueWithResponse(u8);
           } else {
             await state.proformWriteChar.writeValue(u8);
@@ -2916,7 +2956,10 @@
 
       async function disconnectAllBle(silent) {
         stopProformProtocol();
-        if (state.bleDevice) {
+        const nativeBle = getNativeBle();
+        if (nativeBle) {
+          try { await nativeBle.disconnect(); } catch (e) {}
+        } else if (state.bleDevice) {
           try {
             if (state.bleDevice.gatt && state.bleDevice.gatt.connected) {
               state.bleDevice.gatt.disconnect();
@@ -2936,9 +2979,11 @@
           return;
         }
 
+        const nativeBle = getNativeBle();
+
         try {
-          if (!navigator.bluetooth) {
-            showToast('Este navegador no soporta Web Bluetooth. Usa Google Chrome.');
+          if (!nativeBle && !navigator.bluetooth) {
+            showToast('Este navegador no soporta Web Bluetooth. Usa Google Chrome o la app Android.');
             return;
           }
 
@@ -2947,6 +2992,57 @@
           pf.connecting = true;
           pf.variant = document.getElementById('pfVariantSelect')?.value || 'standard';
           const wideScan = Boolean(document.getElementById('pfWideScanChk')?.checked);
+
+          if (nativeBle) {
+            logHex(`[TX] Escaneo nativo Android ProForm 705 CST (${wideScan ? 'amplio' : '0x1533 / I_TL'})...`);
+            updateConnUI();
+
+            pf.nativeNotifyListener = await nativeBle.addListener('notification', data => {
+              try {
+                const u8 = hexToUint8(data?.hex || '');
+                if (u8.length > 0) {
+                  handleProformNotification({ target: { value: new DataView(u8.buffer, u8.byteOffset, u8.byteLength) } });
+                }
+              } catch (e) {}
+            });
+
+            pf.nativeDisconnectListener = await nativeBle.addListener('disconnected', () => {
+              const wasInit = pf.initDone;
+              stopProformProtocol();
+              if (state.bleDevice && state.bleDevice.gatt) state.bleDevice.gatt.connected = false;
+              state.bleDevice = null;
+              state.connected = false;
+              updateConnUI();
+              syncWakeLock();
+              logHex('[ERR] Dispositivo ProForm desconectado (Android)');
+              if (wasInit) {
+                showToast('Conexión perdida con la cinta ProForm');
+              }
+            });
+
+            const res = await nativeBle.scanAndConnect({
+              serviceUuid: PF_SVC_UUID,
+              writeUuid: PF_WR_UUID,
+              notifyUuid: PF_NT_UUID,
+              wideScan: wideScan
+            });
+
+            const devName = res?.name || 'ProForm 705 CST';
+            state.bleDevice = {
+              id: res?.address || 'native-ble',
+              name: devName,
+              gatt: { connected: true, disconnect: () => nativeBle.disconnect() },
+              removeEventListener: () => {}
+            };
+            state.proformWriteChar = { __isNative: true };
+            state.proformNotifyChar = { __isNative: true };
+
+            logHex(`[SYS] Conectado en segundo plano a ${devName} (${res?.address || 'BLE'})`);
+            closeModal('modalConn');
+            showToast('Inicializando ProForm 705 CST...');
+            await runProformInitHandshake();
+            return;
+          }
 
           logHex(`[TX] Buscando ProForm 705 CST (${wideScan ? 'escaneo amplio' : 'filtro 0x1533 / I_TL'})...`);
           const reqOpts = wideScan
@@ -3295,6 +3391,20 @@
         const avgSpd = state.elapsedSeconds > 0 ? state.distanceKm / (state.elapsedSeconds / 3600) : 0;
         document.getElementById('mAvgPace').textContent = speedToPace(avgSpd);
         document.getElementById('mAvgSpeed').textContent = avgSpd.toFixed(1);
+
+        // Actualiza notificación persistente Android (en segundo plano) cada ~1s
+        const nativeBle = getNativeBle();
+        if (nativeBle && state.connected && pf.initDone) {
+          const now = Date.now();
+          if (!pf.lastNotifTs || now - pf.lastNotifTs >= 1000) {
+            pf.lastNotifTs = now;
+            const status = state.running ? 'En curso' : (state.paused ? 'En pausa' : 'Conectado');
+            nativeBle.updateNotification({
+              title: `ProRun 705 · ${status}`,
+              text: `${state.currentSpeed.toFixed(1)} km/h · ${state.currentIncline.toFixed(1)}% · ${state.distanceKm.toFixed(2)} km · ${fmtTime(state.elapsedSeconds)}`
+            }).catch(() => {});
+          }
+        }
       }
 
       // =========================================================================
