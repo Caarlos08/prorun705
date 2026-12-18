@@ -137,7 +137,7 @@ public class ProFormBleService extends Service {
                 .setOngoing(true)
                 .setSilent(true)
                 .setPriority(NotificationCompat.PRIORITY_LOW)
-                .setCategory(NotificationCompat.CATEGORY_WORKOUT)
+                .setCategory(NotificationCompat.CATEGORY_SERVICE)
                 .build();
     }
 
